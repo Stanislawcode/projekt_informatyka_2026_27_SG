@@ -30,12 +30,13 @@ class Paddle{
         shape.setPosition({x,y});
     };
 
-
     void draw(sf::RenderWindow& w) const {w.draw(shape);};
-    float getX() const;
-    float getY() const;
-    float getWidth() const;
-    float getHeight() const;
+    
+    
+    float getX() const { return x; }
+    float getY() const { return y; }
+    float getWidth() const { return width; }
+    float getHeight() const { return height; }
 
 
 };
