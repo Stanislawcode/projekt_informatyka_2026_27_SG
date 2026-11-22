@@ -13,7 +13,30 @@ class Paddle{
 
     public:
     Paddle(float x, float y, float width, float height ,float vx);
+    
+    void moveLeft(){
+            x=x-vx;
+            shape.setPosition({x,y});
+    };
+    void moveRight(){
+            x=x+vx;
+            shape.setPosition({x,y});
+    };
+    void clampToBounds(sf::Vector2u window){
+        if(x - width/2 <=0)
+        x = width / 2;
+        if(x+width/2 >= window.x)
+        x = window.x - width / 2;
+        shape.setPosition({x,y});
+    };
+
+
     void draw(sf::RenderWindow& w) const {w.draw(shape);};
+    float getX() const;
+    float getY() const;
+    float getWidth() const;
+    float getHeight() const;
+
 
 };
 #endif

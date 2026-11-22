@@ -7,3 +7,6 @@ Paddle::Paddle(float x, float y, float width, float height, float vx):
         shape.setPosition({x,y});
         shape.setFillColor(sf::Color::Blue);
     }
+    //void Paddle::moveLeft(){
+   
+    //};
