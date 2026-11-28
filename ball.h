@@ -1,7 +1,7 @@
 #ifndef BALL_H
 #define BALL_H
 #include <SFML/Graphics.hpp>
-
+#include "paddle.h"
 class Ball{
     private:
     sf::CircleShape ball;
@@ -18,7 +18,7 @@ class Ball{
         sf::Vector2f p=ball.getPosition();
         float r=ball.getRadius();
         if(p.x-r<0||p.x+r>window.x)v.x*=-1;
-        if(p.y-r<0||p.y+r>window.y)v.y*=-1;
+        if(p.y-r<0)v.y*=-1;
     }
     float getX() const{
          return ball.getPosition().x; 
@@ -29,8 +29,11 @@ class Ball{
     float getRadius() const{
         return ball.getRadius(); 
     }
-    void bounceUp(){
-        if (v.y > 0) v.y = -v.y; 
+    bool collidePaddle(bool b){  
+        b = true;
+       
+       v.y *=-1;
+        return b;
     }
     void setY(float y){ 
         ball.setPosition({ball.getPosition().x, y}); 

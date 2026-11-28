@@ -15,11 +15,11 @@ class Paddle{
     Paddle(float x, float y, float width, float height ,float vx);
     
     void moveLeft(){
-            x=x-vx;
+            x=x+vx;
             shape.setPosition({x,y});
     };
     void moveRight(){
-            x=x+vx;
+            x=x-vx;
             shape.setPosition({x,y});
     };
     void clampToBounds(sf::Vector2u window){
@@ -32,7 +32,7 @@ class Paddle{
 
     void draw(sf::RenderWindow& w) const {w.draw(shape);};
     
-    
+
     float getX() const { return x; }
     float getY() const { return y; }
     float getWidth() const { return width; }
