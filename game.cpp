@@ -18,6 +18,7 @@ float const BLOCK_WIDTH = (WIDTH - (COLLUMN_NUMB-1)*2.f)/COLLUMN_NUMB;
 
 
 int main(){
+
     sf::RenderWindow window(sf::VideoMode({WIDTH, HEIGHT}), "gra");
     Paddle pad1(320.f,500.f,100.f,20.f,10.f);
     Ball p1(400,300,20);
@@ -25,6 +26,17 @@ int main(){
     float dx=10, dy=10;
     window.setFramerateLimit(60);
     sf::Clock time;
+
+
+    for(int y=0; y<ROW_NUMB;y++){
+            int hp=1;
+             hp = (y < 1) ? 3 : (y < 3) ? 2 : 1;
+            for(int x=0; x<COLLUMN_NUMB;x++){
+                sf::Vector2f pos(x*BLOCK_WIDTH, y*BLOCK_HEIGHT);
+                blocks.emplace_back(pos,sf::Vector2f(BLOCK_WIDTH, BLOCK_HEIGHT),hp);
+            }
+        }
+
 
       while (window.isOpen())
     {
@@ -44,14 +56,7 @@ int main(){
            // break;
         }
 
-        for(int y=0; y<ROW_NUMB;y++){
-            int hp=1;
-             hp = (y < 1) ? 3 : (y < 3) ? 2 : 1;
-            for(int x=0; x<COLLUMN_NUMB;x++){
-                sf::Vector2f pos(x*BLOCK_WIDTH, y*BLOCK_HEIGHT);
-                blocks.emplace_back(pos,sf::Vector2f(BLOCK_WIDTH, BLOCK_HEIGHT),hp);
-            }
-        }
+        
         
 
 
@@ -72,7 +77,11 @@ int main(){
         pad1.moveRight();
         pad1.clampToBounds(window.getSize());
     
-        .draw(window);
+        for (const auto& block : blocks){
+            block.draw(window);
+        }
+
+
         p1.draw(window);
         pad1.draw(window);
         window.display();
