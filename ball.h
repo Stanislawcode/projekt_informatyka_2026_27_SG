@@ -18,7 +18,7 @@ class Ball{
         sf::Vector2f p=ball.getPosition();
         float r=ball.getRadius();
         if(p.x-r<0||p.x+r>window.x)v.x*=-1;
-        if(p.y-r<0)v.y*=-1;
+        if(p.y-r<0||p.y+r>window.y)v.y*=-1;
     }
     float getX() const{
          return ball.getPosition().x; 

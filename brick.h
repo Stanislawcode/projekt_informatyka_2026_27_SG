@@ -1,20 +1,19 @@
 #ifndef BRICK_H
 #define BRICK_H
 #include <SFML/Graphics.hpp>
+#include <array>
 
 class Brick : public sf::RectangleShape{
     private:
     int m_LifePoints;
     bool m_isDestroyed;
-    static const std::array<sf::Color ,4> m_clorLUT;
+    static const std::array<sf::Color ,4> m_colorLUT;
 
 
     public:
     Brick(sf::Vector2f startPos, sf::Vector2f size, int HP);
     void BallHitBrick();
-    void updateColor(int HP, std::array<sf::Color ,4> m_colorLUT){
-        if(HP=1);
-    };
+    void updateColor();
     bool isDestroyed() const;
     int getHp() const;
     void draw(sf::RenderTarget &target) const{
