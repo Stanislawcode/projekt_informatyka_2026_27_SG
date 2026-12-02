@@ -1,7 +1,7 @@
 #ifndef BALL_H
 #define BALL_H
 #include <SFML/Graphics.hpp>
-#include "paddle.h"
+
 class Ball{
     private:
     sf::CircleShape ball;
