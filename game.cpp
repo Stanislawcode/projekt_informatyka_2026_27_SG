@@ -26,7 +26,7 @@ int main(){
     float dx=10, dy=10;
     window.setFramerateLimit(120);
     sf::Clock time;
-
+//test
     //calculating positions / adding bricks to blocks vector 
     for(int y=0; y<ROW_NUMB;y++){
             int hp=1;
