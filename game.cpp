@@ -63,15 +63,19 @@ int main(){
            // break;
         }
 
-        for(Brick block : blocks){
+        for(Brick& block : blocks){
+            if(block.isDestroyed() == false){
             if(p1.getX() - p1.getRadius() >= block.getPosition().x &&
             p1.getY() - p1.getRadius() <= block.getPosition().y + BLOCK_HEIGHT &&
             p1.getX() + p1.getRadius() <= block.getPosition().x + BLOCK_WIDTH &&
             p1.getY() + p1.getRadius() >= block.getPosition().y){
                 std::cout<<"IT HURTS\n";
                 bool a = false;
+                block.BallHitBrick();
                 p1.collidePaddle(a);
-
+                break;
+                
+                }
             }
         }
         

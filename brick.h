@@ -18,25 +18,13 @@ class Brick : public sf::RectangleShape{
     bool isDestroyed() const;
     int getHp() const;
     void draw(sf::RenderTarget &target) const{
-    if (!m_isDestroyed) 
+    if (!isDestroyed()) 
     target.draw(*this); 
-    
+
 }
 };
 
-//void Brick::BallHitBrick(){
-//if (m_isDestroyed == true) return;
-//else{
-//    m_LifePoints = m_LifePoints-1;
-//    updateColor();
-//    if (m_LifePoints<=0)
-//    m_isDestroyed = true;
-//}
-//}
 
-//bool Brick::isDestroyed() const{
-  //  return m_isDestroyed;
-//}
 
 
 

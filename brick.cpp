@@ -9,7 +9,8 @@ const std::array<sf::Color, 4> Brick::m_colorLUT={
 };
 
 Brick::Brick(sf::Vector2f position, sf::Vector2f size, int hp):
-m_LifePoints(hp), m_isDestroyed(false){
+m_LifePoints(hp), m_isDestroyed(false)
+{
     
     setPosition(position);
     setSize(size);
@@ -22,5 +23,17 @@ void Brick::updateColor()
         setFillColor(m_colorLUT[m_LifePoints]);
 
 }
-
-
+void Brick::BallHitBrick(){
+if (isDestroyed() == true) return;
+else{
+    m_LifePoints = m_LifePoints-1;
+    updateColor();
+    if (m_LifePoints <= 0) m_isDestroyed = true;
+}
+}
+bool Brick::isDestroyed() const {
+    if (m_LifePoints <=0){
+        return true;
+    } else 
+    return false;
+}
