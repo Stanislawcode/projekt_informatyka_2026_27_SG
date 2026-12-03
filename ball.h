@@ -12,14 +12,14 @@ class Ball{
     Ball(float x_in, float y_in, float r_in);
     void move(float dx, float dy);
     
-
-    void update(float dt,sf::Vector2u window){
+void update(float dt,sf::Vector2u window){
         ball.move(v*dt);
         sf::Vector2f p=ball.getPosition();
         float r=ball.getRadius();
         if(p.x-r<0||p.x+r>window.x)v.x*=-1;
         if(p.y-r<0||p.y+r>window.y)v.y*=-1;
     }
+    
     float getX() const{
          return ball.getPosition().x; 
     } 

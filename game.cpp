@@ -26,7 +26,7 @@ int main(){
     float dx=10, dy=10;
     window.setFramerateLimit(120);
     sf::Clock time;
-//test
+
     //calculating positions / adding bricks to blocks vector 
     for(int y=0; y<ROW_NUMB;y++){
             int hp=1;
@@ -63,7 +63,17 @@ int main(){
            // break;
         }
 
-        //if (p1.getX()-p1.getRadius() <=)
+        for(Brick block : blocks){
+            if(p1.getX() - p1.getRadius() >= block.getPosition().x &&
+            p1.getY() - p1.getRadius() <= block.getPosition().y + BLOCK_HEIGHT &&
+            p1.getX() + p1.getRadius() <= block.getPosition().x + BLOCK_WIDTH &&
+            p1.getY() + p1.getRadius() >= block.getPosition().y){
+                std::cout<<"IT HURTS\n";
+                bool a = false;
+                p1.collidePaddle(a);
+
+            }
+        }
         
 
         //detekcja paleki przez pilke
@@ -85,10 +95,16 @@ int main(){
         pad1.clampToBounds(window.getSize());
     
 
+
         //rysowanie z wektroa tzymającego bloki
         for (const auto& block : blocks){
             block.draw(window);
         }
+
+
+     
+
+
 
         //baal.exe draw
         p1.draw(window);

@@ -12,6 +12,7 @@ class Brick : public sf::RectangleShape{
 
     public:
     Brick(sf::Vector2f startPos, sf::Vector2f size, int HP);
+
     void BallHitBrick();
     void updateColor();
     bool isDestroyed() const;
@@ -19,6 +20,7 @@ class Brick : public sf::RectangleShape{
     void draw(sf::RenderTarget &target) const{
     if (!m_isDestroyed) 
     target.draw(*this); 
+    
 }
 };
 
