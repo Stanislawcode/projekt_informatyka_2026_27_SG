@@ -26,23 +26,15 @@ void Ball::bounceX(){
 void Ball::bounceY(){
     m_v.y *= -1;
 }
+void Ball::goLeft()  { m_v.x = -std::abs(m_v.x); }
+void Ball::goRight() { m_v.x =  std::abs(m_v.x); }
+void Ball::goUp()    { m_v.y = -std::abs(m_v.y); }
+void Ball::goDown()  { m_v.y =  std::abs(m_v.y); }
 void Ball::WallCollision(sf::Vector2u window){
     sf::Vector2f p = ball.getPosition();
     if (p.x + r >= window.x || p.x - r <= 0) m_v.x *= -1;
     if (p.y + r >= window.y || p.y - r <= 0) m_v.y *= -1;
 }
-void Ball::collision(sf::Vector2f object_pos, sf::Vector2f object_size){
-    sf::Vector2f p = ball.getPosition();
-    if(p.x + r > object_pos.x &&
-    p.x - r < object_pos.x + object_size.x &&
-    p.y + r > object_pos.y &&
-    p.y - r < object_pos.y + object_size.y){
-        float overlapX = std::min(( p.x + r ) - ( object_pos.x ) , ( object_pos.x - object_size.x ) - ( p.x - r ));
-        float overlapY = std::min(( p.y + r ) - ( object_pos.y ) , ( object_pos.y + object_size.y ) - ( p.y - r ));
-        
-        if(overlapX < overlapY) bounceX();
-        else bounceY();
-    }
 
 
-}
+

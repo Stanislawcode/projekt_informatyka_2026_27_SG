@@ -29,10 +29,7 @@ int main()
     Paddle pad1(paddleposition, paddledimentions, 10.f);
 
     Ball p1(ballorigin, ballspeed, 20);
-    float ballL = p1.getX() - p1.getRadius();
-    float ballR = p1.getX() + p1.getRadius();
-    float ballT = p1.getY() - p1.getRadius();
-    float ballB = p1.getY() + p1.getRadius();
+    float R = p1.getRadius();
 
     window.setFramerateLimit(120);
     sf::Clock time;
@@ -80,64 +77,45 @@ int main()
         // collision betwean ball and bricks
         for (Brick &block : blocks)
         {
-            if (block.isDestroyed() == false)
+            if (block.isDestroyed())continue; 
+            float width = block.getSize().x;
+            float height = block.getSize().y;
+            float centerx = block.getPosition().x + block.getSize().x / 2.f;
+            float centery = block.getPosition().y + block.getSize().y / 2.f;
+            float dx = p1.getX() - centerx;
+            float dy = p1.getY() - centery;
+
+            if (std::abs(dx)>= width/2.f + p1.getRadius() || std::abs(dy) >= height/2.f + p1.getRadius())continue;
+            if (std::abs(dx)/(width/2.f + p1.getRadius())||std::abs(dy)/(height/2.f + p1.getRadius()))
             {
-
-                if (!(p1.getX() + p1.getRadius() > block.getPosition().x &&
-                      p1.getX() - p1.getRadius() < block.getPosition().x + BLOCK_WIDTH &&
-                      p1.getY() + p1.getRadius() > block.getPosition().y &&
-                      p1.getY() - p1.getRadius() < block.getPosition().y + BLOCK_HEIGHT))
-                    continue;
-                {
-                    std::cout << "IT HURTS\n";
-                    float overlapX = std::min(ballR - block.getPosition().x, (block.getPosition().x + BLOCK_WIDTH) - ballL);
-                    float overlapY = std::min(ballB - block.getPosition().y, (block.getPosition().y + BLOCK_HEIGHT) - ballT);
-                    bool bounced = false;
-
-                    if (overlapX < overlapY)
-                    {
-                        bool ballIsLeft = p1.getX() < (block.getPosition().x + (block.getPosition().x + BLOCK_WIDTH)) / 2.f;
-                        if ((ballIsLeft && p1.getVelocity().x > 0) || (!ballIsLeft && p1.getVelocity().x < 0))
-                        {
-                            p1.bounceX();
-                            bounced = true;
-                        }
-                        else
-                        {
-                            bool ballIsAbove = p1.getY() < (block.getPosition().y + (block.getPosition().y + BLOCK_HEIGHT)) / 2.f;
-                            if ((ballIsAbove && p1.getVelocity().y > 0) || (!ballIsAbove && p1.getVelocity().y < 0))
-                            {
-                                p1.bounceY();
-                                bounced = true;
-                            }
-                        }
-                        if (bounced)
-                        {
-                            block.BallHitBrick();
-                            break;
-                        }
-                    }
-                }
+                if(dx<0)p1.goLeft();
+                else p1.goRight();
             }
+            else
+            {
+                if (dy < 0) p1.goUp();    
+                else p1.goDown();
+            }
+            block.BallHitBrick();
+            break;
         }
 
         // detekcja paleki przez pilke
-        // p1.collision({pad1.getX(),pad1.getY()},{pad1.getWidth(),pad1.getHeight()} );
         if (p1.getX() - p1.getRadius() > pad1.getX() &&
             p1.getY() + p1.getRadius() > pad1.getY() &&
             p1.getX() + p1.getRadius() < pad1.getX() + pad1.getWidth() &&
             p1.getY() - p1.getRadius() < pad1.getY() + pad1.getHeight())
         {
             p1.bounceY();
-            p1.setY((pad1.getY() - pad1.getHeight()) - p1.getRadius());
+            p1.setY(pad1.getY()-p1.getRadius());
             std::cout << "Ball hit paddle" << "\n";
         }
 
         // strowanie paletka
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
-            pad1.moveLeft();
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
             pad1.moveRight();
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
+            pad1.moveLeft();
         pad1.clampToBounds(window.getSize());
 
         // rysowanie z wektroa tzymającego bloki

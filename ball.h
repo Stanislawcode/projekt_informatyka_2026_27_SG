@@ -16,12 +16,17 @@ class Ball{
     void bounceX();
     void bounceY();
     void WallCollision(sf::Vector2u window);
-    void collision(sf::Vector2f object, sf::Vector2f size);
     
+    
+    void goLeft();
+    void goRight();
+    void goUp();
+    void goDown();
+
     float getX() const{ return ball.getPosition().x; } 
     float getY() const{ return ball.getPosition().y; }
     float getRadius() const{ return ball.getRadius(); }
-    sf::Vector2f getVelocity() const{ return m_v;}
+    sf::Vector2f getVelocity() const{return m_v;}
 
     void setY(float y){ 
         ball.setPosition({ball.getPosition().x, y}); 

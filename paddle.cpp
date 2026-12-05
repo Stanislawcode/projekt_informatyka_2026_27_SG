@@ -8,11 +8,11 @@ Paddle::Paddle(sf::Vector2f position, sf::Vector2f size, float vx):
         shape.setFillColor(sf::Color::Blue);
     }
     void Paddle::moveRight(){
-            m_position.x=m_position.x-vx;
+            m_position.x=m_position.x+vx;
             shape.setPosition(m_position);
     }
     void Paddle::moveLeft(){
-            m_position.x=m_position.x+vx;
+            m_position.x=m_position.x-vx;
             shape.setPosition(m_position);
     }
     void Paddle::clampToBounds(sf::Vector2u window){
