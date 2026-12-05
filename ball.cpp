@@ -1,6 +1,7 @@
 #include <iostream>
 #include <SFML/Graphics.hpp>
 #include "ball.h"
+#include <algorithm>
 
 Ball::Ball(sf::Vector2f position,sf::Vector2f velocity, float r_in):
 m_position(position), m_v(velocity), r(r_in)
@@ -13,10 +14,6 @@ m_position(position), m_v(velocity), r(r_in)
     ball.setPosition(m_position);
 
 }
-//void Ball::move(float dx, float dy)
-//{
-//    ball.move(sf::Vector2f(dx,dy));
-//}
 void Ball::update_ball_position(float dt){
     m_position.x = m_position.x + m_v.x*dt;
     m_position.y = m_position.y + m_v.y*dt;
@@ -30,6 +27,22 @@ void Ball::bounceY(){
     m_v.y *= -1;
 }
 void Ball::WallCollision(sf::Vector2u window){
-    if (m_position.x + r >= window.x || m_position.x - r <= 0) m_v.x *= -1;
-    if (m_position.y + r >= window.y || m_position.y - r <= 0) m_v.y *= -1;
+    sf::Vector2f p = ball.getPosition();
+    if (p.x + r >= window.x || p.x - r <= 0) m_v.x *= -1;
+    if (p.y + r >= window.y || p.y - r <= 0) m_v.y *= -1;
+}
+void Ball::collision(sf::Vector2f object_pos, sf::Vector2f object_size){
+    sf::Vector2f p = ball.getPosition();
+    if(p.x + r > object_pos.x &&
+    p.x - r < object_pos.x + object_size.x &&
+    p.y + r > object_pos.y &&
+    p.y - r < object_pos.y + object_size.y){
+        float overlapX = std::min(( p.x + r ) - ( object_pos.x ) , ( object_pos.x - object_size.x ) - ( p.x - r ));
+        float overlapY = std::min(( p.y + r ) - ( object_pos.y ) , ( object_pos.y + object_size.y ) - ( p.y - r ));
+        
+        if(overlapX < overlapY) bounceX();
+        else bounceY();
+    }
+
+
 }

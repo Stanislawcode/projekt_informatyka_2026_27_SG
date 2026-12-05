@@ -4,40 +4,24 @@
 
 class Paddle{
     private:
-    float x;
-    float y;
-    float width;
-    float height;
+    sf::Vector2f m_position;
+    sf::Vector2f m_size;
     float vx;
     sf::RectangleShape shape;
 
     public:
-    Paddle(float x, float y, float width, float height ,float vx);
+    Paddle(sf::Vector2f position, sf::Vector2f size ,float vx);
     
-    void moveLeft(){
-            x=x+vx;
-            shape.setPosition({x,y});
-    };
-    void moveRight(){
-            x=x-vx;
-            shape.setPosition({x,y});
-    };
-    void clampToBounds(sf::Vector2u window){
-        if(x - width/2 <=0)
-        x = width / 2;
-        if(x+width/2 >= window.x)
-        x = window.x - width / 2;
-        shape.setPosition({x,y});
-    };
+    void moveLeft();
+    void moveRight();
+    void clampToBounds(sf::Vector2u window);
+    
+    float getX() const { return shape.getPosition().x; }
+    float getY() const { return shape.getPosition().y; }
+    float getWidth() const { return shape.getSize().x; }
+    float getHeight() const { return shape.getSize().y; }
 
     void draw(sf::RenderWindow& w) const {w.draw(shape);};
-    
-
-    float getX() const { return x; }
-    float getY() const { return y; }
-    float getWidth() const { return width; }
-    float getHeight() const { return height; }
-
 
 };
 #endif
