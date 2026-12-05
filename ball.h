@@ -4,21 +4,19 @@
 
 class Ball{
     private:
+    sf::Vector2f m_position;
     sf::CircleShape ball;
-    sf::Vector2f v{200.f, 150.f};
+    sf::Vector2f m_v{200.f, 150.f};
     float r = 20.f;
     public:
 
-    Ball(float x_in, float y_in, float r_in);
+    Ball(sf::Vector2f position, sf::Vector2f velocity, float r_in);
     void move(float dx, float dy);
-    
-void update(float dt,sf::Vector2u window){
-        ball.move(v*dt);
-        sf::Vector2f p=ball.getPosition();
-        float r=ball.getRadius();
-        if(p.x-r<0||p.x+r>window.x)v.x*=-1;
-        if(p.y-r<0||p.y+r>window.y)v.y*=-1;
-    }
+    void update_ball_position(float dt);
+    void bounceX();
+    void bounceY();
+    void WallCollision(sf::Vector2u window);
+
     
     float getX() const{
          return ball.getPosition().x; 
@@ -32,7 +30,7 @@ void update(float dt,sf::Vector2u window){
     bool collidePaddle(bool b){  
         b = true;
        
-       v.y *=-1;
+       m_v.y *=-1;
         return b;
     }
     void setY(float y){ 

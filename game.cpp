@@ -19,11 +19,13 @@ float const BLOCK_WIDTH = (WIDTH - (COLLUMN_NUMB-1)*2.f)/COLLUMN_NUMB;
 
 int main(){
 
-    sf::RenderWindow window(sf::VideoMode({WIDTH, HEIGHT}), "pong");
+    sf::RenderWindow window(sf::VideoMode({WIDTH, HEIGHT}), "arkanoid");
     Paddle pad1(320.f,500.f,100.f,20.f,10.f);
-    Ball p1(400,300,20);
+    sf::Vector2f ballorigin(400,300);
+    sf::Vector2f ballspeed(50,50);
+    Ball p1(ballorigin,ballspeed,20);
     
-    float dx=10, dy=10;
+    
     window.setFramerateLimit(120);
     sf::Clock time;
 
@@ -54,8 +56,9 @@ int main(){
         window.clear(sf::Color::Black);
         
         //movment of the ball
-        p1.update(time.restart().asSeconds(),window.getSize());
-    
+       // p1.update(time.restart().asSeconds(),window.getSize());
+        p1.update_ball_position(time.restart().asSeconds());
+        p1.WallCollision(window.getSize());
 
         //for future if ball touch bottom of the screen game ends
         if (p1.getY() + p1.getRadius()>=HEIGHT){
