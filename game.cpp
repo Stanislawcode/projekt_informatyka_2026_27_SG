@@ -86,7 +86,7 @@ int main()
             float dy = p1.getY() - centery;
 
             if (std::abs(dx)>= width/2.f + p1.getRadius() || std::abs(dy) >= height/2.f + p1.getRadius())continue;
-            if (std::abs(dx)/(width/2.f + p1.getRadius())||std::abs(dy)/(height/2.f + p1.getRadius()))
+            if (std::abs(dx)/(width/2.f + p1.getRadius()) > std::abs(dy)/(height/2.f + p1.getRadius()))
             {
                 if(dx<0)p1.goLeft();
                 else p1.goRight();
