@@ -1,0 +1,3 @@
+C:/Users/Lenovo/Desktop/sfml-project/build/CMakeFiles/arkanoid.dir
+C:/Users/Lenovo/Desktop/sfml-project/build/CMakeFiles/edit_cache.dir
+C:/Users/Lenovo/Desktop/sfml-project/build/CMakeFiles/rebuild_cache.dir

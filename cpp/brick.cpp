@@ -1,0 +1,39 @@
+#include "brick.h"
+#include <SFML/Graphics.hpp>
+
+const std::array<sf::Color, 4> Brick::m_colorLUT={
+    sf::Color::Transparent, // Hp = 0
+    sf::Color::Red,         // Hp = 1
+    sf::Color::Yellow,      // Hp = 2
+    sf::Color::Blue         // Hp = 3
+};
+
+Brick::Brick(sf::Vector2f position, sf::Vector2f size, int hp):
+m_LifePoints(hp), m_isDestroyed(false)
+{
+    
+    setPosition(position);
+    setSize(size);
+    setOutlineThickness(1.f);
+    updateColor();
+}
+void Brick::updateColor()
+{
+      if (m_LifePoints >= 0 && m_LifePoints < (int)m_colorLUT.size())
+        setFillColor(m_colorLUT[m_LifePoints]);
+
+}
+void Brick::BallHitBrick(){
+if (isDestroyed() == true) return;
+else{
+    m_LifePoints = m_LifePoints-1;
+    updateColor();
+    if (m_LifePoints <= 0) m_isDestroyed = true;
+}
+}
+bool Brick::isDestroyed() const {
+    if (m_LifePoints <=0){
+        return true;
+    } else 
+    return false;
+}
