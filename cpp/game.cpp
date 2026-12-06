@@ -19,21 +19,26 @@ float const BLOCK_WIDTH = (WIDTH - (COLLUMN_NUMB - 1) * 2.f) / COLLUMN_NUMB;
 sf::Vector2f paddleposition(320.f, 500.f);
 sf::Vector2f paddledimentions(100.f, 20.f);
 
-sf::Vector2f ballorigin(400, 300);
+
 sf::Vector2f ballspeed(100, 100);
+
+bool game_start = false;
 
 int main()
 {
 
     sf::RenderWindow window(sf::VideoMode({WIDTH, HEIGHT}), "arkanoid");
     Paddle pad1(paddleposition, paddledimentions, 10.f);
-
+    sf::Vector2f ballorigin(pad1.getX()+pad1.getWidth()/2,pad1.getY()-pad1.getHeight()/2 );
     Ball p1(ballorigin, ballspeed, 20);
-    float R = p1.getRadius();
-
+    while(game_start){
+        p1.setX(ballorigin.x);
+    }
     window.setFramerateLimit(120);
+    
+    
     sf::Clock time;
-
+    time.stop();
     // calculating positions / adding bricks to blocks vector
     for (int y = 0; y < ROW_NUMB; y++)
     {
@@ -62,9 +67,18 @@ int main()
         }
 
         window.clear(sf::Color::Black);
-
+        
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space))
+            game_start = true;
+        
+        
         // movment of the ball
-        p1.update_ball_position(time.restart().asSeconds());
+
+
+        if (game_start){
+            time.start();
+            p1.update_ball_position(time.restart().asSeconds());
+        }
         p1.WallCollision(window.getSize());
 
         // for future if ball touch bottom of the screen game ends

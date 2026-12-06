@@ -28,8 +28,11 @@ class Ball{
     float getRadius() const{ return ball.getRadius(); }
     sf::Vector2f getVelocity() const{return m_v;}
 
+    void setX(float x){ 
+        ball.setPosition({x,ball.getPosition().y }); 
+    }
     void setY(float y){ 
-        ball.setPosition({ball.getPosition().x, y}); 
+        ball.setPosition({ball.getPosition().x, y }); 
     }
     void draw(sf::RenderWindow& w)const{w.draw(ball);};
 };
