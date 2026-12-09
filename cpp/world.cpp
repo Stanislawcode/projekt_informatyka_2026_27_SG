@@ -3,11 +3,10 @@
 #include <SFML/Graphics.hpp>
 #include <algorithm>
 
-World::World(Paddle paddle, Ball ball,Window window, std::vector<std::unique_ptr<Brick>> bricks):
+World::World(Paddle paddle, Ball ball,Window window):
 m_ball(ball),
 m_paddle(paddle),
-m_window(window),
-m_bricks(std::move(bricks))
+m_window(window)
 {};
 
 void World::handleWalls(){
@@ -21,28 +20,68 @@ void World::handleWalls(){
         }
 }
 void World::handleBrickHit(){
-    for (Brick &block : m_bricks)
+    for (Brick& block : m_bricks)
         {
             if (block.isDestroyed())continue; 
             float width = block.getSize().x;
             float height = block.getSize().y;
-            float centerx = block.getPosition().x + block.getSize().x / 2.f;
-            float centery = block.getPosition().y + block.getSize().y / 2.f;
-            float dx = p1.getX() - centerx;
-            float dy = p1.getY() - centery;
+            float center_x = block.getPosition().x + block.getSize().x / 2.f;
+            float center_y = block.getPosition().y + block.getSize().y / 2.f;
+            float dx = m_ball.getX() - center_x;
+            float dy = m_ball.getY() - center_y;
 
-            if (std::abs(dx)>= width/2.f + p1.getRadius() || std::abs(dy) >= height/2.f + p1.getRadius())continue;
-            if (std::abs(dx)/(width/2.f + p1.getRadius()) > std::abs(dy)/(height/2.f + p1.getRadius()))
+            if (std::abs(dx)>= width/2.f + m_ball.getRadius() || std::abs(dy) >= height/2.f + m_ball.getRadius())continue;
+            if (std::abs(dx)/(width/2.f + m_ball.getRadius()) > std::abs(dy)/(height/2.f + m_ball.getRadius()))
             {
-                if(dx<0)p1.goLeft();
-                else p1.goRight();
+                if(dx<0)m_ball.goLeft();
+                else m_ball.goRight();
             }
             else
             {
-                if (dy < 0) p1.goUp();    
-                else p1.goDown();
+                if (dy < 0) m_ball.goUp();    
+                else m_ball.goDown();
             }
             block.BallHitBrick();
             break;
         }
+}
+
+void World::setBallOnPaddle(){
+    sf::Vector2f ballspawn(m_paddle.getX()+m_paddle.getWidth()/2 , (m_paddle.getY()-m_paddle.getHeight()/2) - m_ball.getRadius() );
+    m_ball = Ball(ballspawn,{0.f,0.f},m_ball.getRadius());
+    
+}
+void World::MovePaddle(){
+    
+     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
+            m_paddle.moveRight();
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
+            m_paddle.moveLeft();
+        m_paddle.clampToBounds(m_window.getSize());
+}
+void World::handlePaddleHit(){
+    float ballTop = m_ball.getY()-m_ball.getRadius();
+    float ballBottom = m_ball.getY()+m_ball.getRadius();
+    float ballRight = m_ball.getX()+m_ball.getRadius();
+    float ballLeft = m_ball.getX()-m_ball.getRadius();
+
+    if (ballLeft > m_paddle.getX() &&
+        ballRight > m_paddle.getY() &&
+        ballBottom < m_paddle.getX() + m_paddle.getWidth() &&
+        ballTop < m_paddle.getY() + m_paddle.getHeight())
+        {
+            m_ball.goUp();
+            m_ball.setY(m_paddle.getY()-m_ball.getRadius());
+            std::cout << "Ball hit paddle" << "\n";
+        }
+}
+void World::tick(float dt){
+    m_ball.update_ball_position(dt);
+
+    handleWalls();
+    handleBrickHit();
+    MovePaddle();
+    handlePaddleHit();
+
+    
 }

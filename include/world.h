@@ -13,8 +13,8 @@ class World{
     Paddle m_paddle;
     Ball m_ball;
     Window m_window;
-    std::vector<std::unique_ptr<Brick>>m_bricks;
-    //GameState m_state;
+    std::vector<Brick>m_bricks;
+    //GameState m_state; <- for later
 
 
     void run();
@@ -24,15 +24,17 @@ class World{
     void setBallOnPaddle();
     void handleBrickHit();
     void handleWalls();
+    void MovePaddle();
+    void handlePaddleHit();
     public:
-    World(Paddle paddle, Ball ball,Window window, std::vector<std::unique_ptr<Brick>> bricks);
+    World(Paddle paddle, Ball ball,Window window);
     
     void tick(float dt);
-
+    
     
     const Ball& ball() const{return m_ball;}
     const Paddle& paddle() const{return m_paddle;}
-    const std::vector<std::unique_ptr<Brick>>& bricks() const {return m_bricks;}
+    const std::vector<Brick>& bricks() const {return m_bricks;}
 };
 
 #endif

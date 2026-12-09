@@ -15,7 +15,7 @@ Paddle::Paddle(sf::Vector2f position, sf::Vector2f size, float vx):
             m_position.x=m_position.x-vx;
             shape.setPosition(m_position);
     }
-    void Paddle::clampToBounds(sf::Vector2u window){
+    void Paddle::clampToBounds(sf::Vector2f window){
         if(m_position.x <=0)
         m_position.x = 0;
         if(m_position.x + m_size.x >= window.x)
