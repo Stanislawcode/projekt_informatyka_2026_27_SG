@@ -9,7 +9,6 @@
 #include <algorithm>
 int const HEIGHT = 600;
 int const WIDTH = 800;
-
 int const COLLUMN_NUMB = 6;
 int const ROW_NUMB = 7;
 std::vector<Brick> blocks;
@@ -18,8 +17,6 @@ float const BLOCK_WIDTH = (WIDTH - (COLLUMN_NUMB - 1) * 2.f) / COLLUMN_NUMB;
 
 sf::Vector2f paddleposition(320.f, 500.f);
 sf::Vector2f paddledimentions(100.f, 20.f);
-
-
 sf::Vector2f ballspeed(100, 100);
 
 bool game_start = false;
@@ -73,8 +70,6 @@ int main()
         
         
         // movment of the ball
-
-
         if (game_start){
             time.start();
             p1.update_ball_position(time.restart().asSeconds());

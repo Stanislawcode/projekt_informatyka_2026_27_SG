@@ -25,7 +25,7 @@ endif()
 
 
 add_executable(arkanoid
-    cpp/game.cpp
+    cpp/main.cpp
     cpp/ball.cpp
     cpp/paddle.cpp
     cpp/brick.cpp)

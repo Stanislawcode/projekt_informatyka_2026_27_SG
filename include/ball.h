@@ -15,7 +15,7 @@ class Ball{
     void update_ball_position(float dt);
     void bounceX();
     void bounceY();
-    void WallCollision(sf::Vector2u window);
+    void WallCollision(sf::Vector2f window);
     
     
     void goLeft();

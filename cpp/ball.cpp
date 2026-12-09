@@ -30,7 +30,7 @@ void Ball::goLeft()  { m_v.x = -std::abs(m_v.x); }
 void Ball::goRight() { m_v.x =  std::abs(m_v.x); }
 void Ball::goUp()    { m_v.y = -std::abs(m_v.y); }
 void Ball::goDown()  { m_v.y =  std::abs(m_v.y); }
-void Ball::WallCollision(sf::Vector2u window){
+void Ball::WallCollision(sf::Vector2f window){
     sf::Vector2f p = ball.getPosition();
     if (p.x + r >= window.x || p.x - r <= 0) m_v.x *= -1;
     if (p.y + r >= window.y || p.y - r <= 0) m_v.y *= -1;

@@ -71,20 +71,20 @@ include CMakeFiles/arkanoid.dir/flags.make
 CMakeFiles/arkanoid.dir/codegen:
 .PHONY : CMakeFiles/arkanoid.dir/codegen
 
-CMakeFiles/arkanoid.dir/cpp/game.cpp.obj: CMakeFiles/arkanoid.dir/flags.make
-CMakeFiles/arkanoid.dir/cpp/game.cpp.obj: CMakeFiles/arkanoid.dir/includes_CXX.rsp
-CMakeFiles/arkanoid.dir/cpp/game.cpp.obj: C:/Users/Lenovo/Desktop/sfml-project/cpp/game.cpp
-CMakeFiles/arkanoid.dir/cpp/game.cpp.obj: CMakeFiles/arkanoid.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Lenovo\Desktop\sfml-project\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/arkanoid.dir/cpp/game.cpp.obj"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/arkanoid.dir/cpp/game.cpp.obj -MF CMakeFiles\arkanoid.dir\cpp\game.cpp.obj.d -o CMakeFiles\arkanoid.dir\cpp\game.cpp.obj -c C:\Users\Lenovo\Desktop\sfml-project\cpp\game.cpp
+CMakeFiles/arkanoid.dir/cpp/main.cpp.obj: CMakeFiles/arkanoid.dir/flags.make
+CMakeFiles/arkanoid.dir/cpp/main.cpp.obj: CMakeFiles/arkanoid.dir/includes_CXX.rsp
+CMakeFiles/arkanoid.dir/cpp/main.cpp.obj: C:/Users/Lenovo/Desktop/sfml-project/cpp/main.cpp
+CMakeFiles/arkanoid.dir/cpp/main.cpp.obj: CMakeFiles/arkanoid.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Lenovo\Desktop\sfml-project\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/arkanoid.dir/cpp/main.cpp.obj"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/arkanoid.dir/cpp/main.cpp.obj -MF CMakeFiles\arkanoid.dir\cpp\main.cpp.obj.d -o CMakeFiles\arkanoid.dir\cpp\main.cpp.obj -c C:\Users\Lenovo\Desktop\sfml-project\cpp\main.cpp
 
-CMakeFiles/arkanoid.dir/cpp/game.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/arkanoid.dir/cpp/game.cpp.i"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\Lenovo\Desktop\sfml-project\cpp\game.cpp > CMakeFiles\arkanoid.dir\cpp\game.cpp.i
+CMakeFiles/arkanoid.dir/cpp/main.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/arkanoid.dir/cpp/main.cpp.i"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\Lenovo\Desktop\sfml-project\cpp\main.cpp > CMakeFiles\arkanoid.dir\cpp\main.cpp.i
 
-CMakeFiles/arkanoid.dir/cpp/game.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/arkanoid.dir/cpp/game.cpp.s"
-	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\Lenovo\Desktop\sfml-project\cpp\game.cpp -o CMakeFiles\arkanoid.dir\cpp\game.cpp.s
+CMakeFiles/arkanoid.dir/cpp/main.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/arkanoid.dir/cpp/main.cpp.s"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\Lenovo\Desktop\sfml-project\cpp\main.cpp -o CMakeFiles\arkanoid.dir\cpp\main.cpp.s
 
 CMakeFiles/arkanoid.dir/cpp/ball.cpp.obj: CMakeFiles/arkanoid.dir/flags.make
 CMakeFiles/arkanoid.dir/cpp/ball.cpp.obj: CMakeFiles/arkanoid.dir/includes_CXX.rsp
@@ -133,7 +133,7 @@ CMakeFiles/arkanoid.dir/cpp/brick.cpp.s: cmake_force
 
 # Object files for target arkanoid
 arkanoid_OBJECTS = \
-"CMakeFiles/arkanoid.dir/cpp/game.cpp.obj" \
+"CMakeFiles/arkanoid.dir/cpp/main.cpp.obj" \
 "CMakeFiles/arkanoid.dir/cpp/ball.cpp.obj" \
 "CMakeFiles/arkanoid.dir/cpp/paddle.cpp.obj" \
 "CMakeFiles/arkanoid.dir/cpp/brick.cpp.obj"
@@ -141,7 +141,7 @@ arkanoid_OBJECTS = \
 # External object files for target arkanoid
 arkanoid_EXTERNAL_OBJECTS =
 
-arkanoid.exe: CMakeFiles/arkanoid.dir/cpp/game.cpp.obj
+arkanoid.exe: CMakeFiles/arkanoid.dir/cpp/main.cpp.obj
 arkanoid.exe: CMakeFiles/arkanoid.dir/cpp/ball.cpp.obj
 arkanoid.exe: CMakeFiles/arkanoid.dir/cpp/paddle.cpp.obj
 arkanoid.exe: CMakeFiles/arkanoid.dir/cpp/brick.cpp.obj

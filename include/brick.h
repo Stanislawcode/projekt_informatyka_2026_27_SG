@@ -16,7 +16,7 @@ class Brick : public sf::RectangleShape{
     void BallHitBrick();
     void updateColor();
     bool isDestroyed() const;
-    int getHp() const;
+    
     void draw(sf::RenderTarget &target) const{
     if (!isDestroyed()) 
     target.draw(*this); 
