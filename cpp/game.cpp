@@ -29,3 +29,34 @@ void Game::porocessEvent(){
         }
     }
 }
+void Game::update(float dt){
+    if (m_WINDOW.hasFocus())
+    {
+    m_world.tick(dt);    
+    }
+}
+void Game::render(){
+    m_WINDOW.clear(sf::Color::Black);
+     for (const auto &block :)
+        {
+            block.draw(window);
+        }
+
+        // baal.exe draw
+        .draw(window);
+        // paddle draw
+        pad1.draw(window);
+        window.display();
+}
+int Game::run(){
+    sf::Clock clock;
+
+    while (m_WINDOW.isOpen())
+    {
+        const float dt = clock.restart().asSeconds();
+        porocessEvent();
+        update(dt);
+        render();
+    }
+    return 0;
+}
