@@ -17,7 +17,7 @@ class Game{
 
     void porocessEvent();
     void update(float dt);
-    void render();
+    void render(const World& world);
 
     public:
     Game();

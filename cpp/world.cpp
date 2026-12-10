@@ -7,12 +7,24 @@ World::World(Paddle paddle, Ball ball,Window window):
 m_ball(ball),
 m_paddle(paddle),
 m_window(window)
-{};
+{{
+    const int COLS = 6, ROWS = 7;
+    const float BH = 25.f;
+    const float BW = (window.getSize().x - (COLS - 1) * 4.f) / COLS;
+
+    for (int y = 0; y < ROWS; y++)
+    {
+        int hp = (y == 0) ? 3 : (y <= 3) ? 2 : 1;
+        for (int x = 0; x < COLS; x++)
+            m_bricks.emplace_back(sf::Vector2f(x * (BW + 4.f), y * BH + 25.f),
+                                  sf::Vector2f(BW, BH), hp);
+    }
+}};
 
 void World::handleWalls(){
     m_ball.WallCollision(m_window.getSize());
     
-    if (m_ball.getY() + m_ball.getRadius() >= m_window.getSize().x)
+    if (m_ball.getY() + m_ball.getRadius() >= m_window.getSize().y)
         {
             std::cout << "miss! koniec gry\n";
             // break;
@@ -65,9 +77,9 @@ void World::handlePaddleHit(){
     float ballRight = m_ball.getX()+m_ball.getRadius();
     float ballLeft = m_ball.getX()-m_ball.getRadius();
 
-    if (ballLeft > m_paddle.getX() &&
-        ballRight > m_paddle.getY() &&
-        ballBottom < m_paddle.getX() + m_paddle.getWidth() &&
+    if (ballRight > m_paddle.getX() &&
+        ballLeft < m_paddle.getX() + m_paddle.getWidth() &&
+        ballBottom > m_paddle.getY() &&
         ballTop < m_paddle.getY() + m_paddle.getHeight())
         {
             m_ball.goUp();
@@ -76,8 +88,10 @@ void World::handlePaddleHit(){
         }
 }
 void World::tick(float dt){
+    
     m_ball.update_ball_position(dt);
-
+    
+    setBallOnPaddle();
     handleWalls();
     handleBrickHit();
     MovePaddle();

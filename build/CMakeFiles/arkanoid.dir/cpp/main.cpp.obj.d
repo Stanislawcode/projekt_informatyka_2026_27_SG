@@ -1,5 +1,6 @@
 CMakeFiles/arkanoid.dir/cpp/main.cpp.obj: \
  C:\Users\Lenovo\Desktop\sfml-project\cpp\main.cpp \
+ C:/Users/Lenovo/Desktop/sfml-project/include/game.h \
  C:/msys64/ucrt64/include/SFML/Graphics.hpp \
  C:/msys64/ucrt64/include/SFML/Graphics/BlendMode.hpp \
  C:/msys64/ucrt64/include/SFML/Graphics/Export.hpp \
@@ -295,13 +296,8 @@ CMakeFiles/arkanoid.dir/cpp/main.cpp.obj: \
  C:/msys64/ucrt64/include/SFML/System/InputStream.hpp \
  C:/msys64/ucrt64/include/SFML/System/MemoryInputStream.hpp \
  C:/msys64/ucrt64/include/SFML/System/Sleep.hpp \
- C:/Users/Lenovo/Desktop/sfml-project/include/paddle.h \
+ C:/Users/Lenovo/Desktop/sfml-project/include/world.h \
  C:/Users/Lenovo/Desktop/sfml-project/include/ball.h \
- C:/msys64/ucrt64/include/c++/16.2.0/iostream \
+ C:/Users/Lenovo/Desktop/sfml-project/include/paddle.h \
  C:/Users/Lenovo/Desktop/sfml-project/include/brick.h \
- C:/msys64/ucrt64/include/c++/16.2.0/algorithm \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_algo.h \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/algorithmfwd.h \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_heap.h \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/uniform_int_dist.h \
- C:/msys64/ucrt64/include/c++/16.2.0/pstl/glue_algorithm_defs.h
+ C:/Users/Lenovo/Desktop/sfml-project/include/window.h

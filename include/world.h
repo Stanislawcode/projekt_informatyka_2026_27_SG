@@ -8,7 +8,7 @@
 
 class World{
     private:
-    sf::RenderWindow m_window;
+    
     sf::Clock m_Dt;
     Paddle m_paddle;
     Ball m_ball;
@@ -16,11 +16,6 @@ class World{
     std::vector<Brick>m_bricks;
     //GameState m_state; <- for later
 
-
-    void run();
-    void processEvent();
-    void update(float dt);
-    void render();
     void setBallOnPaddle();
     void handleBrickHit();
     void handleWalls();

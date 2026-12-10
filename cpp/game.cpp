@@ -35,18 +35,20 @@ void Game::update(float dt){
     m_world.tick(dt);    
     }
 }
-void Game::render(){
+void Game::render(const World& world){
     m_WINDOW.clear(sf::Color::Black);
-     for (const auto &block :)
+    const Ball &Ball = world.ball();
+    const Paddle &Paddle = world.paddle();
+     for (const auto &block : world.bricks())
         {
-            block.draw(window);
+            block.draw(m_WINDOW);
         }
 
         // baal.exe draw
-        .draw(window);
+        Ball.draw(m_WINDOW);
         // paddle draw
-        pad1.draw(window);
-        window.display();
+        Paddle.draw(m_WINDOW);
+        m_WINDOW.display();
 }
 int Game::run(){
     sf::Clock clock;
@@ -56,7 +58,7 @@ int Game::run(){
         const float dt = clock.restart().asSeconds();
         porocessEvent();
         update(dt);
-        render();
+        render(m_world);
     }
     return 0;
 }

@@ -176,6 +176,30 @@ cpp/brick.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/brick.cpp.s
 .PHONY : cpp/brick.cpp.s
 
+cpp/game.obj: cpp/game.cpp.obj
+.PHONY : cpp/game.obj
+
+# target to build an object file
+cpp/game.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/game.cpp.obj
+.PHONY : cpp/game.cpp.obj
+
+cpp/game.i: cpp/game.cpp.i
+.PHONY : cpp/game.i
+
+# target to preprocess a source file
+cpp/game.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/game.cpp.i
+.PHONY : cpp/game.cpp.i
+
+cpp/game.s: cpp/game.cpp.s
+.PHONY : cpp/game.s
+
+# target to generate assembly for a file
+cpp/game.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/game.cpp.s
+.PHONY : cpp/game.cpp.s
+
 cpp/main.obj: cpp/main.cpp.obj
 .PHONY : cpp/main.obj
 
@@ -224,6 +248,54 @@ cpp/paddle.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/paddle.cpp.s
 .PHONY : cpp/paddle.cpp.s
 
+cpp/window.obj: cpp/window.cpp.obj
+.PHONY : cpp/window.obj
+
+# target to build an object file
+cpp/window.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/window.cpp.obj
+.PHONY : cpp/window.cpp.obj
+
+cpp/window.i: cpp/window.cpp.i
+.PHONY : cpp/window.i
+
+# target to preprocess a source file
+cpp/window.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/window.cpp.i
+.PHONY : cpp/window.cpp.i
+
+cpp/window.s: cpp/window.cpp.s
+.PHONY : cpp/window.s
+
+# target to generate assembly for a file
+cpp/window.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/window.cpp.s
+.PHONY : cpp/window.cpp.s
+
+cpp/world.obj: cpp/world.cpp.obj
+.PHONY : cpp/world.obj
+
+# target to build an object file
+cpp/world.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/world.cpp.obj
+.PHONY : cpp/world.cpp.obj
+
+cpp/world.i: cpp/world.cpp.i
+.PHONY : cpp/world.i
+
+# target to preprocess a source file
+cpp/world.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/world.cpp.i
+.PHONY : cpp/world.cpp.i
+
+cpp/world.s: cpp/world.cpp.s
+.PHONY : cpp/world.s
+
+# target to generate assembly for a file
+cpp/world.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/world.cpp.s
+.PHONY : cpp/world.cpp.s
+
 # Help Target
 help:
 	@echo The following are some of the valid targets for this Makefile:
@@ -239,12 +311,21 @@ help:
 	@echo ... cpp/brick.obj
 	@echo ... cpp/brick.i
 	@echo ... cpp/brick.s
+	@echo ... cpp/game.obj
+	@echo ... cpp/game.i
+	@echo ... cpp/game.s
 	@echo ... cpp/main.obj
 	@echo ... cpp/main.i
 	@echo ... cpp/main.s
 	@echo ... cpp/paddle.obj
 	@echo ... cpp/paddle.i
 	@echo ... cpp/paddle.s
+	@echo ... cpp/window.obj
+	@echo ... cpp/window.i
+	@echo ... cpp/window.s
+	@echo ... cpp/world.obj
+	@echo ... cpp/world.i
+	@echo ... cpp/world.s
 .PHONY : help
 
 
