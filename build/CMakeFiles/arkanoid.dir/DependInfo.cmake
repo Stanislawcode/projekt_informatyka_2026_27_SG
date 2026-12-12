@@ -8,13 +8,13 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "C:/Users/Lenovo/Desktop/sfml-project/cpp/ball.cpp" "CMakeFiles/arkanoid.dir/cpp/ball.cpp.obj" "gcc" "CMakeFiles/arkanoid.dir/cpp/ball.cpp.obj.d"
-  "C:/Users/Lenovo/Desktop/sfml-project/cpp/brick.cpp" "CMakeFiles/arkanoid.dir/cpp/brick.cpp.obj" "gcc" "CMakeFiles/arkanoid.dir/cpp/brick.cpp.obj.d"
-  "C:/Users/Lenovo/Desktop/sfml-project/cpp/game.cpp" "CMakeFiles/arkanoid.dir/cpp/game.cpp.obj" "gcc" "CMakeFiles/arkanoid.dir/cpp/game.cpp.obj.d"
-  "C:/Users/Lenovo/Desktop/sfml-project/cpp/main.cpp" "CMakeFiles/arkanoid.dir/cpp/main.cpp.obj" "gcc" "CMakeFiles/arkanoid.dir/cpp/main.cpp.obj.d"
-  "C:/Users/Lenovo/Desktop/sfml-project/cpp/paddle.cpp" "CMakeFiles/arkanoid.dir/cpp/paddle.cpp.obj" "gcc" "CMakeFiles/arkanoid.dir/cpp/paddle.cpp.obj.d"
-  "C:/Users/Lenovo/Desktop/sfml-project/cpp/window.cpp" "CMakeFiles/arkanoid.dir/cpp/window.cpp.obj" "gcc" "CMakeFiles/arkanoid.dir/cpp/window.cpp.obj.d"
-  "C:/Users/Lenovo/Desktop/sfml-project/cpp/world.cpp" "CMakeFiles/arkanoid.dir/cpp/world.cpp.obj" "gcc" "CMakeFiles/arkanoid.dir/cpp/world.cpp.obj.d"
+  "C:/Users/Lenovo/Desktop/sfml-project/game/game.cpp" "CMakeFiles/arkanoid.dir/game/game.cpp.obj" "gcc" "CMakeFiles/arkanoid.dir/game/game.cpp.obj.d"
+  "C:/Users/Lenovo/Desktop/sfml-project/game/main.cpp" "CMakeFiles/arkanoid.dir/game/main.cpp.obj" "gcc" "CMakeFiles/arkanoid.dir/game/main.cpp.obj.d"
+  "C:/Users/Lenovo/Desktop/sfml-project/game/world.cpp" "CMakeFiles/arkanoid.dir/game/world.cpp.obj" "gcc" "CMakeFiles/arkanoid.dir/game/world.cpp.obj.d"
+  "C:/Users/Lenovo/Desktop/sfml-project/object/ball.cpp" "CMakeFiles/arkanoid.dir/object/ball.cpp.obj" "gcc" "CMakeFiles/arkanoid.dir/object/ball.cpp.obj.d"
+  "C:/Users/Lenovo/Desktop/sfml-project/object/brick.cpp" "CMakeFiles/arkanoid.dir/object/brick.cpp.obj" "gcc" "CMakeFiles/arkanoid.dir/object/brick.cpp.obj.d"
+  "C:/Users/Lenovo/Desktop/sfml-project/object/paddle.cpp" "CMakeFiles/arkanoid.dir/object/paddle.cpp.obj" "gcc" "CMakeFiles/arkanoid.dir/object/paddle.cpp.obj.d"
+  "C:/Users/Lenovo/Desktop/sfml-project/object/window.cpp" "CMakeFiles/arkanoid.dir/object/window.cpp.obj" "gcc" "CMakeFiles/arkanoid.dir/object/window.cpp.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

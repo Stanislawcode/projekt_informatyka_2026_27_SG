@@ -3,11 +3,12 @@
 #include <SFML/Graphics.hpp>
 #include <algorithm>
 
-World::World(Paddle paddle, Ball ball,Window window):
+World::World(Paddle paddle, Ball ball,Window window, GameState state):
 m_ball(ball),
 m_paddle(paddle),
-m_window(window)
-{{
+m_window(window),
+m_state(state)
+{
     const int COLS = 6, ROWS = 7;
     const float BH = 25.f;
     const float BW = (window.getSize().x - (COLS - 1) * 4.f) / COLS;
@@ -19,7 +20,7 @@ m_window(window)
             m_bricks.emplace_back(sf::Vector2f(x * (BW + 4.f), y * BH + 25.f),
                                   sf::Vector2f(BW, BH), hp);
     }
-}};
+};
 
 void World::handleWalls(){
     m_ball.WallCollision(m_window.getSize());
@@ -27,7 +28,7 @@ void World::handleWalls(){
     if (m_ball.getY() + m_ball.getRadius() >= m_window.getSize().y)
         {
             std::cout << "miss! koniec gry\n";
-            // break;
+            m_state = GameState::GameOver;
             // koniec gry funkcja jak zrobie (niedługo)
         }
 }
@@ -60,6 +61,7 @@ void World::handleBrickHit(){
 
 void World::setBallOnPaddle(){
     sf::Vector2f ballspawn(m_paddle.getX()+m_paddle.getWidth()/2 , (m_paddle.getY()-m_paddle.getHeight()/2) - m_ball.getRadius() );
+    //sf::Vector2f test_spawn(100,100);
     m_ball = Ball(ballspawn,{0.f,0.f},m_ball.getRadius());
     
 }
@@ -87,12 +89,23 @@ void World::handlePaddleHit(){
             std::cout << "Ball hit paddle" << "\n";
         }
 }
+void World::launchBall(){
+    if(m_state != GameState::Serving)return;
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space)){
+    sf::Vector2f ballspeed(100,100);
+    m_ball.setVelocity(ballspeed);
+    m_state = GameState::Playing;
+    }
+}
 void World::tick(float dt){
+    if(m_state == GameState::Serving){
+        setBallOnPaddle();
+    }
     
     m_ball.update_ball_position(dt);
-    
-    setBallOnPaddle();
     handleWalls();
+    launchBall();
+    if(m_state != GameState::Playing)return;
     handleBrickHit();
     MovePaddle();
     handlePaddleHit();

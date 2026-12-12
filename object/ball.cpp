@@ -2,10 +2,11 @@
 #include <SFML/Graphics.hpp>
 #include "ball.h"
 #include <algorithm>
-
+#include <stdexcept>
 Ball::Ball(sf::Vector2f position,sf::Vector2f velocity, float r_in):
 m_position(position), m_v(velocity), r(r_in)
 {
+    if(r <= 0.f) throw std::invalid_argument("Radius must be positive");
     ball.setRadius(r_in);
     ball.setOrigin(sf::Vector2f(r_in,r_in));
     ball.setFillColor(sf::Color(150,50,250));
@@ -35,6 +36,9 @@ void Ball::WallCollision(sf::Vector2f window){
     if (p.x + r >= window.x || p.x - r <= 0) m_v.x *= -1;
     if (p.y + r >= window.y || p.y - r <= 0) m_v.y *= -1;
 }
-
+void Ball::setVelocity(sf::Vector2f veloctiy){
+    m_v.x = veloctiy.x;
+    m_v.y = veloctiy.y;
+}
 
 

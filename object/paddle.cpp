@@ -1,7 +1,11 @@
 #include "paddle.h"
 #include "ball.h"
+#include <stdexcept>
+
 Paddle::Paddle(sf::Vector2f position, sf::Vector2f size, float vx):
-    m_position(position), m_size(size) , vx(vx){
+    m_position(position), m_size(size) , vx(vx)
+    {
+        if(size.x<=0||size.y<=0)throw std::invalid_argument("Dimentions must be positive");
         shape.setSize(m_size);
         shape.setOrigin({0,0});
         shape.setPosition(m_position);

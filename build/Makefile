@@ -128,173 +128,173 @@ arkanoid/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/build
 .PHONY : arkanoid/fast
 
-cpp/ball.obj: cpp/ball.cpp.obj
-.PHONY : cpp/ball.obj
+game/game.obj: game/game.cpp.obj
+.PHONY : game/game.obj
 
 # target to build an object file
-cpp/ball.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/ball.cpp.obj
-.PHONY : cpp/ball.cpp.obj
+game/game.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/game/game.cpp.obj
+.PHONY : game/game.cpp.obj
 
-cpp/ball.i: cpp/ball.cpp.i
-.PHONY : cpp/ball.i
+game/game.i: game/game.cpp.i
+.PHONY : game/game.i
 
 # target to preprocess a source file
-cpp/ball.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/ball.cpp.i
-.PHONY : cpp/ball.cpp.i
+game/game.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/game/game.cpp.i
+.PHONY : game/game.cpp.i
 
-cpp/ball.s: cpp/ball.cpp.s
-.PHONY : cpp/ball.s
+game/game.s: game/game.cpp.s
+.PHONY : game/game.s
 
 # target to generate assembly for a file
-cpp/ball.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/ball.cpp.s
-.PHONY : cpp/ball.cpp.s
+game/game.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/game/game.cpp.s
+.PHONY : game/game.cpp.s
 
-cpp/brick.obj: cpp/brick.cpp.obj
-.PHONY : cpp/brick.obj
+game/main.obj: game/main.cpp.obj
+.PHONY : game/main.obj
 
 # target to build an object file
-cpp/brick.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/brick.cpp.obj
-.PHONY : cpp/brick.cpp.obj
+game/main.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/game/main.cpp.obj
+.PHONY : game/main.cpp.obj
 
-cpp/brick.i: cpp/brick.cpp.i
-.PHONY : cpp/brick.i
+game/main.i: game/main.cpp.i
+.PHONY : game/main.i
 
 # target to preprocess a source file
-cpp/brick.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/brick.cpp.i
-.PHONY : cpp/brick.cpp.i
+game/main.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/game/main.cpp.i
+.PHONY : game/main.cpp.i
 
-cpp/brick.s: cpp/brick.cpp.s
-.PHONY : cpp/brick.s
+game/main.s: game/main.cpp.s
+.PHONY : game/main.s
 
 # target to generate assembly for a file
-cpp/brick.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/brick.cpp.s
-.PHONY : cpp/brick.cpp.s
+game/main.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/game/main.cpp.s
+.PHONY : game/main.cpp.s
 
-cpp/game.obj: cpp/game.cpp.obj
-.PHONY : cpp/game.obj
+game/world.obj: game/world.cpp.obj
+.PHONY : game/world.obj
 
 # target to build an object file
-cpp/game.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/game.cpp.obj
-.PHONY : cpp/game.cpp.obj
+game/world.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/game/world.cpp.obj
+.PHONY : game/world.cpp.obj
 
-cpp/game.i: cpp/game.cpp.i
-.PHONY : cpp/game.i
+game/world.i: game/world.cpp.i
+.PHONY : game/world.i
 
 # target to preprocess a source file
-cpp/game.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/game.cpp.i
-.PHONY : cpp/game.cpp.i
+game/world.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/game/world.cpp.i
+.PHONY : game/world.cpp.i
 
-cpp/game.s: cpp/game.cpp.s
-.PHONY : cpp/game.s
+game/world.s: game/world.cpp.s
+.PHONY : game/world.s
 
 # target to generate assembly for a file
-cpp/game.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/game.cpp.s
-.PHONY : cpp/game.cpp.s
+game/world.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/game/world.cpp.s
+.PHONY : game/world.cpp.s
 
-cpp/main.obj: cpp/main.cpp.obj
-.PHONY : cpp/main.obj
+object/ball.obj: object/ball.cpp.obj
+.PHONY : object/ball.obj
 
 # target to build an object file
-cpp/main.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/main.cpp.obj
-.PHONY : cpp/main.cpp.obj
+object/ball.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/object/ball.cpp.obj
+.PHONY : object/ball.cpp.obj
 
-cpp/main.i: cpp/main.cpp.i
-.PHONY : cpp/main.i
+object/ball.i: object/ball.cpp.i
+.PHONY : object/ball.i
 
 # target to preprocess a source file
-cpp/main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/main.cpp.i
-.PHONY : cpp/main.cpp.i
+object/ball.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/object/ball.cpp.i
+.PHONY : object/ball.cpp.i
 
-cpp/main.s: cpp/main.cpp.s
-.PHONY : cpp/main.s
+object/ball.s: object/ball.cpp.s
+.PHONY : object/ball.s
 
 # target to generate assembly for a file
-cpp/main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/main.cpp.s
-.PHONY : cpp/main.cpp.s
+object/ball.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/object/ball.cpp.s
+.PHONY : object/ball.cpp.s
 
-cpp/paddle.obj: cpp/paddle.cpp.obj
-.PHONY : cpp/paddle.obj
+object/brick.obj: object/brick.cpp.obj
+.PHONY : object/brick.obj
 
 # target to build an object file
-cpp/paddle.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/paddle.cpp.obj
-.PHONY : cpp/paddle.cpp.obj
+object/brick.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/object/brick.cpp.obj
+.PHONY : object/brick.cpp.obj
 
-cpp/paddle.i: cpp/paddle.cpp.i
-.PHONY : cpp/paddle.i
+object/brick.i: object/brick.cpp.i
+.PHONY : object/brick.i
 
 # target to preprocess a source file
-cpp/paddle.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/paddle.cpp.i
-.PHONY : cpp/paddle.cpp.i
+object/brick.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/object/brick.cpp.i
+.PHONY : object/brick.cpp.i
 
-cpp/paddle.s: cpp/paddle.cpp.s
-.PHONY : cpp/paddle.s
+object/brick.s: object/brick.cpp.s
+.PHONY : object/brick.s
 
 # target to generate assembly for a file
-cpp/paddle.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/paddle.cpp.s
-.PHONY : cpp/paddle.cpp.s
+object/brick.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/object/brick.cpp.s
+.PHONY : object/brick.cpp.s
 
-cpp/window.obj: cpp/window.cpp.obj
-.PHONY : cpp/window.obj
+object/paddle.obj: object/paddle.cpp.obj
+.PHONY : object/paddle.obj
 
 # target to build an object file
-cpp/window.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/window.cpp.obj
-.PHONY : cpp/window.cpp.obj
+object/paddle.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/object/paddle.cpp.obj
+.PHONY : object/paddle.cpp.obj
 
-cpp/window.i: cpp/window.cpp.i
-.PHONY : cpp/window.i
+object/paddle.i: object/paddle.cpp.i
+.PHONY : object/paddle.i
 
 # target to preprocess a source file
-cpp/window.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/window.cpp.i
-.PHONY : cpp/window.cpp.i
+object/paddle.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/object/paddle.cpp.i
+.PHONY : object/paddle.cpp.i
 
-cpp/window.s: cpp/window.cpp.s
-.PHONY : cpp/window.s
+object/paddle.s: object/paddle.cpp.s
+.PHONY : object/paddle.s
 
 # target to generate assembly for a file
-cpp/window.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/window.cpp.s
-.PHONY : cpp/window.cpp.s
+object/paddle.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/object/paddle.cpp.s
+.PHONY : object/paddle.cpp.s
 
-cpp/world.obj: cpp/world.cpp.obj
-.PHONY : cpp/world.obj
+object/window.obj: object/window.cpp.obj
+.PHONY : object/window.obj
 
 # target to build an object file
-cpp/world.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/world.cpp.obj
-.PHONY : cpp/world.cpp.obj
+object/window.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/object/window.cpp.obj
+.PHONY : object/window.cpp.obj
 
-cpp/world.i: cpp/world.cpp.i
-.PHONY : cpp/world.i
+object/window.i: object/window.cpp.i
+.PHONY : object/window.i
 
 # target to preprocess a source file
-cpp/world.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/world.cpp.i
-.PHONY : cpp/world.cpp.i
+object/window.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/object/window.cpp.i
+.PHONY : object/window.cpp.i
 
-cpp/world.s: cpp/world.cpp.s
-.PHONY : cpp/world.s
+object/window.s: object/window.cpp.s
+.PHONY : object/window.s
 
 # target to generate assembly for a file
-cpp/world.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/cpp/world.cpp.s
-.PHONY : cpp/world.cpp.s
+object/window.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/object/window.cpp.s
+.PHONY : object/window.cpp.s
 
 # Help Target
 help:
@@ -305,27 +305,27 @@ help:
 	@echo ... edit_cache
 	@echo ... rebuild_cache
 	@echo ... arkanoid
-	@echo ... cpp/ball.obj
-	@echo ... cpp/ball.i
-	@echo ... cpp/ball.s
-	@echo ... cpp/brick.obj
-	@echo ... cpp/brick.i
-	@echo ... cpp/brick.s
-	@echo ... cpp/game.obj
-	@echo ... cpp/game.i
-	@echo ... cpp/game.s
-	@echo ... cpp/main.obj
-	@echo ... cpp/main.i
-	@echo ... cpp/main.s
-	@echo ... cpp/paddle.obj
-	@echo ... cpp/paddle.i
-	@echo ... cpp/paddle.s
-	@echo ... cpp/window.obj
-	@echo ... cpp/window.i
-	@echo ... cpp/window.s
-	@echo ... cpp/world.obj
-	@echo ... cpp/world.i
-	@echo ... cpp/world.s
+	@echo ... game/game.obj
+	@echo ... game/game.i
+	@echo ... game/game.s
+	@echo ... game/main.obj
+	@echo ... game/main.i
+	@echo ... game/main.s
+	@echo ... game/world.obj
+	@echo ... game/world.i
+	@echo ... game/world.s
+	@echo ... object/ball.obj
+	@echo ... object/ball.i
+	@echo ... object/ball.s
+	@echo ... object/brick.obj
+	@echo ... object/brick.i
+	@echo ... object/brick.s
+	@echo ... object/paddle.obj
+	@echo ... object/paddle.i
+	@echo ... object/paddle.s
+	@echo ... object/window.obj
+	@echo ... object/window.i
+	@echo ... object/window.s
 .PHONY : help
 
 

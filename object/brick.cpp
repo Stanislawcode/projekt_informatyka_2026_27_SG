@@ -1,5 +1,6 @@
 #include "brick.h"
 #include <SFML/Graphics.hpp>
+#include <stdexcept>
 
 const std::array<sf::Color, 4> Brick::m_colorLUT={
     sf::Color::Transparent, // Hp = 0
@@ -11,7 +12,8 @@ const std::array<sf::Color, 4> Brick::m_colorLUT={
 Brick::Brick(sf::Vector2f position, sf::Vector2f size, int hp):
 m_LifePoints(hp), m_isDestroyed(false)
 {
-    
+    if(size.x<=0||size.y<=0)throw std::invalid_argument("Dimentions must be positive");
+    if(hp<0)throw std::invalid_argument("Hp must not be negative");
     setPosition(position);
     setSize(size);
     setOutlineThickness(1.f);

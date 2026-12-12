@@ -16,7 +16,7 @@ class Ball{
     void bounceX();
     void bounceY();
     void WallCollision(sf::Vector2f window);
-    
+    void setVelocity(sf::Vector2f velocity); 
     
     void goLeft();
     void goRight();

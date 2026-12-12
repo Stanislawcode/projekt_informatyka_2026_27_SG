@@ -25,13 +25,13 @@ endif()
 
 
 add_executable(arkanoid
-    cpp/main.cpp
-    cpp/game.cpp
-    cpp/window.cpp
-    cpp/world.cpp
-    cpp/ball.cpp
-    cpp/paddle.cpp
-    cpp/brick.cpp)
+    game/main.cpp
+    game/game.cpp
+    game/world.cpp
+    object/window.cpp
+    object/ball.cpp
+    object/paddle.cpp
+    object/brick.cpp)
 
 target_include_directories(arkanoid PRIVATE include)
 
