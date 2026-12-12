@@ -1,6 +1,5 @@
 CMakeFiles/arkanoid.dir/game/main.cpp.obj: \
  C:\Users\Lenovo\Desktop\sfml-project\game\main.cpp \
- C:/Users/Lenovo/Desktop/sfml-project/include/game.h \
  C:/msys64/ucrt64/include/SFML/Graphics.hpp \
  C:/msys64/ucrt64/include/SFML/Graphics/BlendMode.hpp \
  C:/msys64/ucrt64/include/SFML/Graphics/Export.hpp \
@@ -296,8 +295,10 @@ CMakeFiles/arkanoid.dir/game/main.cpp.obj: \
  C:/msys64/ucrt64/include/SFML/System/InputStream.hpp \
  C:/msys64/ucrt64/include/SFML/System/MemoryInputStream.hpp \
  C:/msys64/ucrt64/include/SFML/System/Sleep.hpp \
+ C:/Users/Lenovo/Desktop/sfml-project/include/game.h \
  C:/Users/Lenovo/Desktop/sfml-project/include/world.h \
  C:/Users/Lenovo/Desktop/sfml-project/include/ball.h \
  C:/Users/Lenovo/Desktop/sfml-project/include/paddle.h \
  C:/Users/Lenovo/Desktop/sfml-project/include/brick.h \
- C:/Users/Lenovo/Desktop/sfml-project/include/window.h
+ C:/Users/Lenovo/Desktop/sfml-project/include/window.h \
+ C:/Users/Lenovo/Desktop/sfml-project/include/menu.h

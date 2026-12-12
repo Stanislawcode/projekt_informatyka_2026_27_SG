@@ -21,7 +21,7 @@ class Paddle{
     float getWidth() const { return shape.getSize().x; }
     float getHeight() const { return shape.getSize().y; }
 
-    void draw(sf::RenderWindow& w) const {w.draw(shape);};
+    void draw(sf::RenderTarget &target)const{target.draw(shape);};
 
 };
 #endif

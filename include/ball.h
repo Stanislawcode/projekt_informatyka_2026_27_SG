@@ -34,6 +34,6 @@ class Ball{
     void setY(float y){ 
         ball.setPosition({ball.getPosition().x, y }); 
     }
-    void draw(sf::RenderWindow& w)const{w.draw(ball);};
+    void draw(sf::RenderTarget &target)const{target.draw(ball);};
 };
 #endif

@@ -176,6 +176,30 @@ game/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/game/main.cpp.s
 .PHONY : game/main.cpp.s
 
+game/menu.obj: game/menu.cpp.obj
+.PHONY : game/menu.obj
+
+# target to build an object file
+game/menu.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/game/menu.cpp.obj
+.PHONY : game/menu.cpp.obj
+
+game/menu.i: game/menu.cpp.i
+.PHONY : game/menu.i
+
+# target to preprocess a source file
+game/menu.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/game/menu.cpp.i
+.PHONY : game/menu.cpp.i
+
+game/menu.s: game/menu.cpp.s
+.PHONY : game/menu.s
+
+# target to generate assembly for a file
+game/menu.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\arkanoid.dir\build.make CMakeFiles/arkanoid.dir/game/menu.cpp.s
+.PHONY : game/menu.cpp.s
+
 game/world.obj: game/world.cpp.obj
 .PHONY : game/world.obj
 
@@ -311,6 +335,9 @@ help:
 	@echo ... game/main.obj
 	@echo ... game/main.i
 	@echo ... game/main.s
+	@echo ... game/menu.obj
+	@echo ... game/menu.i
+	@echo ... game/menu.s
 	@echo ... game/world.obj
 	@echo ... game/world.i
 	@echo ... game/world.s

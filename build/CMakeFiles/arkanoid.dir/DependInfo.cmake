@@ -10,6 +10,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "C:/Users/Lenovo/Desktop/sfml-project/game/game.cpp" "CMakeFiles/arkanoid.dir/game/game.cpp.obj" "gcc" "CMakeFiles/arkanoid.dir/game/game.cpp.obj.d"
   "C:/Users/Lenovo/Desktop/sfml-project/game/main.cpp" "CMakeFiles/arkanoid.dir/game/main.cpp.obj" "gcc" "CMakeFiles/arkanoid.dir/game/main.cpp.obj.d"
+  "C:/Users/Lenovo/Desktop/sfml-project/game/menu.cpp" "CMakeFiles/arkanoid.dir/game/menu.cpp.obj" "gcc" "CMakeFiles/arkanoid.dir/game/menu.cpp.obj.d"
   "C:/Users/Lenovo/Desktop/sfml-project/game/world.cpp" "CMakeFiles/arkanoid.dir/game/world.cpp.obj" "gcc" "CMakeFiles/arkanoid.dir/game/world.cpp.obj.d"
   "C:/Users/Lenovo/Desktop/sfml-project/object/ball.cpp" "CMakeFiles/arkanoid.dir/object/ball.cpp.obj" "gcc" "CMakeFiles/arkanoid.dir/object/ball.cpp.obj.d"
   "C:/Users/Lenovo/Desktop/sfml-project/object/brick.cpp" "CMakeFiles/arkanoid.dir/object/brick.cpp.obj" "gcc" "CMakeFiles/arkanoid.dir/object/brick.cpp.obj.d"

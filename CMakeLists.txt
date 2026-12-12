@@ -28,6 +28,7 @@ add_executable(arkanoid
     game/main.cpp
     game/game.cpp
     game/world.cpp
+    game/menu.cpp
     object/window.cpp
     object/ball.cpp
     object/paddle.cpp
@@ -36,10 +37,14 @@ add_executable(arkanoid
 target_include_directories(arkanoid PRIVATE include)
 
 
+
 target_link_libraries(arkanoid PRIVATE
     SFML::Graphics SFML::Window SFML::System)
 
-
+add_custom_command(TARGET arkanoid POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+            ${CMAKE_SOURCE_DIR}/assets $<TARGET_FILE_DIR:arkanoid>/assets)
+            
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(arkanoid PRIVATE -Wall -Wextra)
 endif()

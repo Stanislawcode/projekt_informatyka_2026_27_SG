@@ -321,6 +321,7 @@ CMakeFiles/arkanoid.dir/game/main.cpp.obj: C:/Users/Lenovo/Desktop/sfml-project/
   C:/Users/Lenovo/Desktop/sfml-project/include/ball.h \
   C:/Users/Lenovo/Desktop/sfml-project/include/brick.h \
   C:/Users/Lenovo/Desktop/sfml-project/include/game.h \
+  C:/Users/Lenovo/Desktop/sfml-project/include/menu.h \
   C:/Users/Lenovo/Desktop/sfml-project/include/paddle.h \
   C:/Users/Lenovo/Desktop/sfml-project/include/window.h \
   C:/Users/Lenovo/Desktop/sfml-project/include/world.h \
@@ -2219,6 +2220,8 @@ C:/msys64/ucrt64/include/time.h:
 C:/msys64/ucrt64/include/ctype.h:
 
 C:/msys64/ucrt64/include/corecrt_wtime.h:
+
+C:/Users/Lenovo/Desktop/sfml-project/include/menu.h:
 
 C:/msys64/ucrt64/include/corecrt_wprocess.h:
 

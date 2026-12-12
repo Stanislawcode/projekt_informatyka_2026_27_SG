@@ -11,17 +11,12 @@ namespace{
 class Game{
 
     private:
-    sf::RenderWindow m_WINDOW;
     World m_world;
-
-
-    void porocessEvent();
-    void update(float dt);
-    void render(const World& world);
 
     public:
     Game();
-    int run();
+    void update(sf::Time dt);
+    void render(sf::RenderTarget& target) const;
 
 
 
