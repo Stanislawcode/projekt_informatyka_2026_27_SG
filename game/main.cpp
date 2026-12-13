@@ -18,7 +18,7 @@ int main(){
     {
         sf::Time dt = clock.restart();
 
-        // ---- events ----
+
         while (const std::optional event = window.pollEvent())
         {
             if (event->is<sf::Event::Closed>())
@@ -28,7 +28,7 @@ int main(){
             {
                 if (currentState == AppState::Menu)
                 {
-                    if (key->code == sf::Keyboard::Key::Up) menu.moveUp();
+                    if (key->code == sf::Keyboard::Key::Up || key->code == sf::Keyboard::Key::W) menu.moveUp();
                     else if (key->code == sf::Keyboard::Key::Down) menu.moveDown();
                     else if (key->code == sf::Keyboard::Key::Enter)
                     {

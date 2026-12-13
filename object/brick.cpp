@@ -9,11 +9,12 @@ const std::array<sf::Color, 4> Brick::m_colorLUT={
     sf::Color::Blue         // Hp = 3
 };
 
-Brick::Brick(sf::Vector2f position, sf::Vector2f size, int hp):
-m_LifePoints(hp), m_isDestroyed(false)
+Brick::Brick(sf::Vector2f position, sf::Vector2f size, int hp, int points):
+m_LifePoints(hp), m_isDestroyed(false), m_pionts(points)
 {
     if(size.x<=0||size.y<=0)throw std::invalid_argument("Dimentions must be positive");
     if(hp<0)throw std::invalid_argument("Hp must not be negative");
+    if(points<0)throw std::invalid_argument("Points must not be negative");
     setPosition(position);
     setSize(size);
     setOutlineThickness(1.f);

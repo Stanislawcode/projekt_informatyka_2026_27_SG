@@ -16,7 +16,8 @@ class World{
     std::vector<Brick>m_bricks;
     GameState m_state;
 
-    void baginLevel();
+    void beginLevel();
+    void restartLevel();
     void setBallOnPaddle();
     void handleBrickHit();
     void handleWalls();

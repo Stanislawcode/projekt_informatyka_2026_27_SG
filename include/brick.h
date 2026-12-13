@@ -8,14 +8,15 @@ class Brick : public sf::RectangleShape{
     int m_LifePoints;
     bool m_isDestroyed;
     static const std::array<sf::Color ,4> m_colorLUT;
-
+    int m_pionts;
 
     public:
-    Brick(sf::Vector2f startPos, sf::Vector2f size, int HP);
+    Brick(sf::Vector2f startPos, sf::Vector2f size, int HP, int points);
 
     void BallHitBrick();
     void updateColor();
     bool isDestroyed() const;
+    int getPoints() const{return m_pionts;};
     
     void draw(sf::RenderTarget &target) const{
     if (!isDestroyed()) 
