@@ -7,10 +7,13 @@ namespace{
         sf::Vector2f paddleposition(320.f, 500.f);
         sf::Vector2f paddledimentions(100.f, 20.f);
         sf::Vector2f ballspeed(100, 100);
+        std::string Name = "New_name";
         return World(
             Paddle(paddleposition, paddledimentions, 10.f),
             Ball({0.f,0.f},ballspeed,10.f),
+            Player(Name, 3, 0, 0),
             Window(WORLD_SIZE)
+            
             );
     }
 }

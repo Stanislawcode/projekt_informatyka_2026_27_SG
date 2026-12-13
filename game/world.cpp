@@ -2,28 +2,45 @@
 #include <iostream>
 #include <SFML/Graphics.hpp>
 #include <algorithm>
+#include <vector>
 
-World::World(Paddle paddle, Ball ball, Window window, GameState state) : m_ball(ball),
-                                                                         m_paddle(paddle),
-                                                                         m_window(window),
-                                                                         m_state(state)
+World::World(Paddle paddle, Ball ball,Player player, Window window, GameState state) : 
+m_ball(ball),
+m_paddle(paddle),
+m_window(window),
+m_state(state),
+m_palyer(player)
 {
-    const int COLS = 6, ROWS = 7;
+    if (m_state == GameState::Serving) beginLevel();
+};
+void World::beginLevel(){
+    m_state = GameState::Serving;
+    const int COLS = 1, ROWS = 1;
     const float BH = 25.f;
-    const float BW = (window.getSize().x - (COLS - 1) * 4.f) / COLS;
+    const float BW = (m_window.getSize().x - (COLS - 1) * 4.f) / COLS;
 
     for (int y = 0; y < ROWS; y++)
     {
-        int hp = (y == 0) ? 3 : (y <= 3) ? 2
-                                         : 1;
+        int hp = 1;
+        if (y == 0)
+            hp = 3;
+        if (y >= 1)
+            hp = 2;
+        if (y >= 4)
+            hp = 1;
         for (int x = 0; x < COLS; x++)
-            m_bricks.emplace_back(sf::Vector2f(x * (BW + 4.f), y * BH + 25.f),
-                                  sf::Vector2f(BW, BH), hp);
+            m_bricks.emplace_back(sf::Vector2f(x * (BW + 4.f), y * BH + 25.f), sf::Vector2f(BW, BH), hp, 10*hp);
     }
-};
-void World::beginLevel(){
-    if(m_state != GameState::GameOver) return;
+    m_state = GameState::Serving;
     setBallOnPaddle();
+}
+void World::startLevel(){
+    if (m_state != GameState::Cleared)return;
+    beginLevel();
+}
+void World::restart(){
+    if(m_state != GameState::GameOver)return;
+    beginLevel();
 }
 void World::handleWalls()
 {
@@ -66,10 +83,19 @@ void World::handleBrickHit()
                 m_ball.goDown();
         }
         block.BallHitBrick();
+        if(block.isDestroyed()){
+            m_palyer.raiseScore(block.getPoints());
+            m_ball.setVelocity(m_ball.getVelocity() + sf::Vector2f(5.f,5.f));
+        }
         break;
     }
 }
-
+void World::removeDestroyedBricks(){
+    m_bricks.erase(
+        std::remove_if(m_bricks.begin(), m_bricks.end(),
+                       [](const Brick& block){ return block.isDestroyed(); }),
+        m_bricks.end());
+}
 void World::setBallOnPaddle()
 {
     sf::Vector2f ballspawn(m_paddle.getX() + m_paddle.getWidth() / 2, (m_paddle.getY() - m_paddle.getHeight() / 2) - m_ball.getRadius());
@@ -122,7 +148,12 @@ void World::tick(float dt)
     handleWalls();
     launchBall();
     MovePaddle();
-    if (m_state != GameState::Playing)return;
+    if (m_state == GameState::Playing){
     handleBrickHit();
     handlePaddleHit();
+    removeDestroyedBricks();
+    }
+    if(m_bricks.empty()) m_state = GameState::Cleared;
+    startLevel();
+    restart();
 }

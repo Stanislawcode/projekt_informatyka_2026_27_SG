@@ -29,6 +29,7 @@ add_executable(arkanoid
     game/game.cpp
     game/world.cpp
     game/menu.cpp
+    object/player.cpp
     object/window.cpp
     object/ball.cpp
     object/paddle.cpp
