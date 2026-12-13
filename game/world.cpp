@@ -4,18 +4,18 @@
 #include <algorithm>
 #include <vector>
 
-World::World(Paddle paddle, Ball ball,Player player, Window window, GameState state) : 
+World::World(Paddle paddle, Ball ball,Player player, Window window, Phase phase) : 
 m_ball(ball),
 m_paddle(paddle),
 m_window(window),
-m_state(state),
+m_phase(phase),
 m_palyer(player)
 {
-    if (m_state == GameState::Serving) beginLevel();
+    if (m_phase == Phase::Serving) beginLevel();
 };
+//creates bricks and sets phase to serving
 void World::beginLevel(){
-    m_state = GameState::Serving;
-    const int COLS = 1, ROWS = 1;
+    const int COLS = 6, ROWS = 8;
     const float BH = 25.f;
     const float BW = (m_window.getSize().x - (COLS - 1) * 4.f) / COLS;
 
@@ -31,17 +31,19 @@ void World::beginLevel(){
         for (int x = 0; x < COLS; x++)
             m_bricks.emplace_back(sf::Vector2f(x * (BW + 4.f), y * BH + 25.f), sf::Vector2f(BW, BH), hp, 10*hp);
     }
-    m_state = GameState::Serving;
+    m_phase = Phase::Serving;
     setBallOnPaddle();
 }
+//starts a level
 void World::startLevel(){
-    if (m_state != GameState::Cleared)return;
+    if (m_phase != Phase::Cleared)return;
     beginLevel();
 }
 void World::restart(){
-    if(m_state != GameState::GameOver)return;
+    if(m_phase != Phase::GameOver)return;
     beginLevel();
 }
+//interaction of ball and walls
 void World::handleWalls()
 {
     m_ball.WallCollision(m_window.getSize());
@@ -49,10 +51,11 @@ void World::handleWalls()
     if (m_ball.getY() + m_ball.getRadius() >= m_window.getSize().y)
     {
         std::cout << "miss! koniec gry\n";
-        m_state = GameState::GameOver;
+        m_phase = Phase::GameOver;
         // koniec gry funkcja jak zrobie (niedługo)
     }
 }
+//monstrous function used to handle interactions between ball and bricks, sets direction, new speed after destroying a brick, and gives points
 void World::handleBrickHit()
 {
     for (Brick &block : m_bricks)
@@ -90,17 +93,21 @@ void World::handleBrickHit()
         break;
     }
 }
+//deletes dead bricks to save memory and later to chceck when to start a new level
 void World::removeDestroyedBricks(){
     m_bricks.erase(
         std::remove_if(m_bricks.begin(), m_bricks.end(),
                        [](const Brick& block){ return block.isDestroyed(); }),
         m_bricks.end());
 }
+//name self explanatory 
 void World::setBallOnPaddle()
 {
     sf::Vector2f ballspawn(m_paddle.getX() + m_paddle.getWidth() / 2, (m_paddle.getY() - m_paddle.getHeight() / 2) - m_ball.getRadius());
     m_ball = Ball(ballspawn, {0.f, 0.f}, m_ball.getRadius());
 }
+
+//This function is handling moving paddle and clamping it to app bounds
 void World::MovePaddle()
 {
 
@@ -110,6 +117,7 @@ void World::MovePaddle()
         m_paddle.moveLeft();
     m_paddle.clampToBounds(m_window.getSize());
 }
+//handler of the interaction between ball and paddle
 void World::handlePaddleHit()
 {
     float ballTop = m_ball.getY() - m_ball.getRadius();
@@ -127,19 +135,21 @@ void World::handlePaddleHit()
         std::cout << "Ball hit paddle" << "\n";
     }
 }
+//launching ball after pressing -space-
 void World::launchBall()
 {
-    if (m_state != GameState::Serving)return;
+    if (m_phase != Phase::Serving)return;
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space))
     {
         sf::Vector2f ballspeed(100, -100);
         m_ball.setVelocity(ballspeed);
-        m_state = GameState::Playing;
+        m_phase = Phase::Playing;
     }
 }
+//letting the world move according to dt
 void World::tick(float dt)
 {
-    if (m_state == GameState::Serving)
+    if (m_phase == Phase::Serving)
     {
         setBallOnPaddle();
     }
@@ -148,12 +158,19 @@ void World::tick(float dt)
     handleWalls();
     launchBall();
     MovePaddle();
-    if (m_state == GameState::Playing){
+    if (m_phase == Phase::Playing){
     handleBrickHit();
     handlePaddleHit();
     removeDestroyedBricks();
     }
-    if(m_bricks.empty()) m_state = GameState::Cleared;
+    if(m_bricks.empty()) m_phase = Phase::Cleared;
     startLevel();
     restart();
+}
+//used to save current game state
+GameState World::snapshot() const
+{
+    GameState state;
+    state.capture(m_paddle, m_ball, m_bricks);
+    return state;
 }

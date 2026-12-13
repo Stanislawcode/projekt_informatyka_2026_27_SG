@@ -6,7 +6,8 @@
 #include "brick.h"
 #include "window.h"
 #include "player.h"
-enum class GameState {Serving, Playing, GameOver, Cleared};
+#include "gameState.h"
+enum class Phase {Serving, Playing, GameOver, Cleared};
 class World{
     private:
     
@@ -15,8 +16,9 @@ class World{
     Ball m_ball;
     Window m_window;
     std::vector<Brick>m_bricks;
-    GameState m_state;
+    Phase m_phase;
     Player m_palyer;
+
 
     void beginLevel();
     void startLevel();
@@ -28,8 +30,10 @@ class World{
     void removeDestroyedBricks();
     void restart();
     public:
-    World(Paddle paddle, Ball ball, Player player, Window window, GameState state = GameState::Serving);
+    World(Paddle paddle, Ball ball, Player player, Window window, Phase phase = Phase::Serving);
+
     
+
     void tick(float dt);
     void nextLevel();
     void launchBall();
@@ -37,7 +41,8 @@ class World{
     const Ball& ball() const{return m_ball;}
     const Paddle& paddle() const{return m_paddle;}
     const std::vector<Brick>& bricks() const {return m_bricks;}
-    GameState state() const {return m_state;}
+    Phase state() const {return m_phase;}
+    GameState snapshot() const;
 };
 
 #endif

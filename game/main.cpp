@@ -2,6 +2,7 @@
 #include <optional>
 #include "game.h"
 #include "menu.h"
+#include <iostream>
 
 enum class AppState
 {
@@ -10,6 +11,8 @@ enum class AppState
     Scores,
     Exiting
 };
+
+std::optional<GameState> saved;    
 
 int main()
 {
@@ -56,6 +59,11 @@ int main()
                 }
                 else if (key->code == sf::Keyboard::Key::Escape)
                     currentState = AppState::Menu;
+                else if (key->code == sf::Keyboard::Key::P && currentState == AppState::Playing)
+                {
+                    saved = game.snapshot();
+                    std::cout << "Snapshot: " << saved->getBlocks().size() << " bricks, ball at "<< saved->getBallPosition().x << ", " << saved->getBallPosition().y <<" paddle at:"<<saved->getPaddlePosition().x<<","<<saved->getPaddlePosition().y<< "\n";
+                }
             }
         }
 

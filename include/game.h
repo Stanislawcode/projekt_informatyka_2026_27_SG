@@ -17,7 +17,7 @@ class Game{
     Game();
     void update(sf::Time dt);
     void render(sf::RenderTarget& target) const;
-
+    GameState snapshot() const {return m_world.snapshot();}
 
 
 };

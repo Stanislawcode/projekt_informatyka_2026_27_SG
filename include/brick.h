@@ -17,6 +17,7 @@ class Brick : public sf::RectangleShape{
     void updateColor();
     bool isDestroyed() const;
     int getPoints() const{return m_pionts;};
+    int getHP() const {return m_LifePoints;};
     
     void draw(sf::RenderTarget &target) const{
     if (!isDestroyed()) 
