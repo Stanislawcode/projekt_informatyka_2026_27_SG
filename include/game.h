@@ -18,6 +18,7 @@ class Game{
     void update(sf::Time dt);
     void render(sf::RenderTarget& target) const;
     GameState snapshot() const {return m_world.snapshot();}
+    GameState savetofile() const {return m_world.savetofile();}
 
 
 };

@@ -35,14 +35,15 @@ class World{
     
 
     void tick(float dt);
-    void nextLevel();
     void launchBall();
     
     const Ball& ball() const{return m_ball;}
     const Paddle& paddle() const{return m_paddle;}
     const std::vector<Brick>& bricks() const {return m_bricks;}
     Phase state() const {return m_phase;}
+    
     GameState snapshot() const;
+    GameState savetofile() const;
 };
 
 #endif

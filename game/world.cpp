@@ -167,10 +167,17 @@ void World::tick(float dt)
     startLevel();
     restart();
 }
-//used to save current game state
+//used to capture current game state
 GameState World::snapshot() const
 {
     GameState state;
     state.capture(m_paddle, m_ball, m_bricks);
     return state;
+}
+GameState World::savetofile() const
+{
+    GameState state;
+    state.capture(m_paddle, m_ball, m_bricks);
+    state.saveToFile("zapis.txt");
+    //return state;
 }

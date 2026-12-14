@@ -19,6 +19,8 @@ private:
 public:
     void capture(const Paddle& paddle, const Ball& ball, const std::vector<Brick>& bricks);
 
+    bool saveToFile(const std::string& filename);
+
     sf::Vector2f getPaddlePosition() const { return paddlePosition; }
     sf::Vector2f getBallPosition()   const { return ballPosition; }
     sf::Vector2f getBallVelocity()   const { return ballVelocity; }

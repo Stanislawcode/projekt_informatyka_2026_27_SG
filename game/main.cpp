@@ -12,7 +12,8 @@ enum class AppState
     Exiting
 };
 
-std::optional<GameState> saved;    
+std::optional<GameState> saved;
+std::optional<GameState> savefile;
 
 int main()
 {
@@ -62,7 +63,8 @@ int main()
                 else if (key->code == sf::Keyboard::Key::P && currentState == AppState::Playing)
                 {
                     saved = game.snapshot();
-                    std::cout << "Snapshot: " << saved->getBlocks().size() << " bricks, ball at "<< saved->getBallPosition().x << ", " << saved->getBallPosition().y <<" paddle at:"<<saved->getPaddlePosition().x<<","<<saved->getPaddlePosition().y<< "\n";
+                    savefile = game.savetofile();
+                    
                 }
             }
         }
