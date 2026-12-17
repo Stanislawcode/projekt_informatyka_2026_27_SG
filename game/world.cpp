@@ -40,6 +40,7 @@ void World::beginLevel(){
     }
     m_phase = Phase::Serving;
     setBallOnPaddle();
+
 }
 //starts a level
 void World::startLevel(){
@@ -48,6 +49,7 @@ void World::startLevel(){
 }
 void World::restart(){
     if(m_phase != Phase::GameOver)return;
+    m_palyer.resetLifes();
     beginLevel();
 }
 //interaction of ball and walls
@@ -58,7 +60,14 @@ void World::handleWalls()
     if (m_ball.getY() + m_ball.getRadius() >= m_window.getSize().y)
     {
         std::cout << "miss! koniec gry\n";
+        
+        if(m_palyer.getLives()<=0)
         m_phase = Phase::GameOver;
+        else{
+        m_palyer.loseLife();
+        m_phase = Phase::Serving;
+        }
+
         // koniec gry funkcja jak zrobie (niedługo)
     }
 }

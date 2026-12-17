@@ -12,9 +12,6 @@ enum class AppState
     Exiting
 };
 
-std::optional<GameState> saved;
-std::optional<GameState> savefile;
-
 int main()
 {
     Game game;

@@ -42,6 +42,7 @@ class World{
     
     const Ball& ball() const{return m_ball;}
     const Paddle& paddle() const{return m_paddle;}
+    const Player& player() const{return m_palyer;}
     const std::vector<Brick>& bricks() const {return m_bricks;}
     Phase state() const {return m_phase;}
 

@@ -29,4 +29,5 @@ void Game::render(sf::RenderTarget& target) const{
         brick.draw(target);
     m_world.ball().draw(target);
     m_world.paddle().draw(target);
+    m_world.player().drawLives(target);
 }
