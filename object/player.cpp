@@ -1,12 +1,11 @@
 #include "player.h"
 #include <stdexcept>
-Player::Player(std::string name, int lives, int score, int level):
-m_name(name),
+Player::Player( int lives, int score, int level):
+
 m_lives(lives),
 m_score(score),
 m_level(level)
 {
-if (name.length()<=0)throw std::invalid_argument("Name characters cannot be negative");
 if (lives <= 0) throw std::invalid_argument("Cannot create player with <=0 lives");
 if (m_score < 0) throw std::invalid_argument("Cannot create player with negative score");
 if (m_level < 0) throw std::invalid_argument("Cannot create player on negative level");

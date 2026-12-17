@@ -47,7 +47,7 @@ int main()
                         switch (menu.getSelectedItem())
                         {
                         case 0:
-
+                            game = Game();
                             currentState = AppState::Playing;
                             break;
                         case 1:
