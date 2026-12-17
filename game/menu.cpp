@@ -6,8 +6,8 @@ Menu::Menu(float width, float height)
     if (!m_font.openFromFile("assets/arial.ttf"))
         throw std::runtime_error("Cannot load font");
 
-    const char *names[] = {"Nowa gra","Wczytaj gre", "Wyniki", "Wyjscie"};
-    for (int i = 0; i < 4; i++)
+    const char *names[] = {"Nowa gra","Wczytaj gre", "Wyjscie"};
+    for (int i = 0; i < 3; i++)
     {
         sf::Text t(m_font, names[i], 36);
         t.setPosition({width / 2.f - 80.f, height / 2.f - 60.f + i * 60.f});

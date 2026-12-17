@@ -47,6 +47,7 @@ int main()
                         switch (menu.getSelectedItem())
                         {
                         case 0:
+
                             currentState = AppState::Playing;
                             break;
                         case 1:
@@ -59,9 +60,6 @@ int main()
                                 std::cout<<"Could not load savefile\n";
                             break;
                         case 2:
-                            currentState = AppState::Scores;
-                            break;
-                        case 3:
                             currentState = AppState::Exiting;
                             break;
                         }
