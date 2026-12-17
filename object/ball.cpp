@@ -37,8 +37,11 @@ void Ball::WallCollision(sf::Vector2f window){
     if (p.y + r >= window.y || p.y - r <= 0) m_v.y *= -1;
 }
 void Ball::setVelocity(sf::Vector2f veloctiy){
-    m_v.x = veloctiy.x;
-    m_v.y = veloctiy.y;
+    m_v = veloctiy;
 }
-
+void Ball::reset(sf::Vector2f position, sf::Vector2f velocity){
+    m_position = position;
+    m_v = velocity;                 
+    ball.setPosition(position);
+}
 

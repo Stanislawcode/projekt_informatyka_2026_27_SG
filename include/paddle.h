@@ -15,6 +15,7 @@ class Paddle{
     void moveLeft();
     void moveRight();
     void clampToBounds(sf::Vector2f window);
+    void setPosition(sf::Vector2f position);
     
     float getX() const { return shape.getPosition().x; }
     float getY() const { return shape.getPosition().y; }

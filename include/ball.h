@@ -13,11 +13,13 @@ class Ball{
     Ball(sf::Vector2f position, sf::Vector2f velocity, float r_in);
     void move(float dx, float dy);
     void update_ball_position(float dt);
-    void bounceX();
-    void bounceY();
+    
     void WallCollision(sf::Vector2f window);
     void setVelocity(sf::Vector2f velocity); 
+    void reset(sf::Vector2f position, sf::Vector2f velocity); 
     
+    void bounceX();
+    void bounceY();
     void goLeft();
     void goRight();
     void goUp();

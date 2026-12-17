@@ -26,3 +26,8 @@ Paddle::Paddle(sf::Vector2f position, sf::Vector2f size, float vx):
         m_position.x = window.x - m_size.x;
         shape.setPosition(m_position);
     };
+    void Paddle::setPosition(sf::Vector2f position)
+    {
+    m_position = position;          
+    shape.setPosition(m_position);  
+    }

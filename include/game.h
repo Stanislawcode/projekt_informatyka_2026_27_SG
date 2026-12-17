@@ -18,8 +18,8 @@ class Game{
     void update(sf::Time dt);
     void render(sf::RenderTarget& target) const;
     GameState snapshot() const {return m_world.snapshot();}
-    GameState savetofile() const {return m_world.savetofile();}
-
+    bool savetofile() const {return m_world.savetofile();}
+    bool loadFromFile(const std::string& filename) { return m_world.loadFromFile(filename); }
 
 };
 

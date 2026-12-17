@@ -29,10 +29,11 @@ class World{
     void handlePaddleHit();
     void removeDestroyedBricks();
     void restart();
+    sf::Vector2f brickSize() const;
     public:
     World(Paddle paddle, Ball ball, Player player, Window window, Phase phase = Phase::Serving);
 
-    
+    bool loadFromFile(const std::string& filename);
 
     void tick(float dt);
     void launchBall();
@@ -41,9 +42,10 @@ class World{
     const Paddle& paddle() const{return m_paddle;}
     const std::vector<Brick>& bricks() const {return m_bricks;}
     Phase state() const {return m_phase;}
+
     
     GameState snapshot() const;
-    GameState savetofile() const;
+    bool savetofile() const;
 };
 
 #endif

@@ -13,11 +13,18 @@ m_palyer(player)
 {
     if (m_phase == Phase::Serving) beginLevel();
 };
+sf::Vector2f World::brickSize() const
+{
+    const int COLS = 6;
+    const float BH = 25.f;
+    const float BW = (m_window.getSize().x - (COLS - 1) * 4.f) / COLS;
+    return {BW, BH};
+}
 //creates bricks and sets phase to serving
 void World::beginLevel(){
     const int COLS = 6, ROWS = 8;
-    const float BH = 25.f;
-    const float BW = (m_window.getSize().x - (COLS - 1) * 4.f) / COLS;
+    const float BH = brickSize().y;
+    const float BW = brickSize().x;
 
     for (int y = 0; y < ROWS; y++)
     {
@@ -174,10 +181,22 @@ GameState World::snapshot() const
     state.capture(m_paddle, m_ball, m_bricks);
     return state;
 }
-GameState World::savetofile() const
+bool World::savetofile() const
 {
     GameState state;
     state.capture(m_paddle, m_ball, m_bricks);
-    state.saveToFile("zapis.txt");
-    //return state;
+    
+    return state.saveToFile("zapis.txt");
+}
+bool World::loadFromFile(const std::string& filename)
+{
+    GameState state;
+    if (!state.loadFromFile(filename)) return false;
+
+    state.apply(m_paddle, m_ball, m_bricks, brickSize());
+
+    // saved while the ball sat on the paddle (velocity 0) -> serve again, otherwise play
+    const sf::Vector2f v = state.getBallVelocity();
+    m_phase = (v.x == 0.f && v.y == 0.f) ? Phase::Serving : Phase::Playing;
+    return true;
 }

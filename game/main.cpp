@@ -50,9 +50,18 @@ int main()
                             currentState = AppState::Playing;
                             break;
                         case 1:
-                            currentState = AppState::Scores;
+                           if (game.loadFromFile("zapis.txt"))
+                            {
+                                std::cout << "Game loaded!\n";
+                                currentState = AppState::Playing;
+                            }
+                            else
+                                std::cout<<"Could not load savefile\n";
                             break;
                         case 2:
+                            currentState = AppState::Scores;
+                            break;
+                        case 3:
                             currentState = AppState::Exiting;
                             break;
                         }
@@ -62,9 +71,10 @@ int main()
                     currentState = AppState::Menu;
                 else if (key->code == sf::Keyboard::Key::P && currentState == AppState::Playing)
                 {
-                    saved = game.snapshot();
-                    savefile = game.savetofile();
-                    
+                    if (game.savetofile()) 
+                        std::cout << "Game saved!\n";
+                    else                   
+                        std::cout << "Save failed!\n"; 
                 }
             }
         }
