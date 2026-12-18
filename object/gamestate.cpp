@@ -1,30 +1,34 @@
 #include "gamestate.h"
 #include <iostream>
 #include <fstream>
-void GameState::capture(const Paddle& paddle, const Ball& ball, const std::vector<Brick>& bricks)
+void GameState::capture(const Paddle &paddle, const Ball &ball, const std::vector<Brick> &bricks, const Player &player)
 {
     paddlePosition = {paddle.getX(), paddle.getY()};
-    ballPosition   = {ball.getX(), ball.getY()};
-    ballVelocity   = ball.getVelocity();
+    ballPosition = {ball.getX(), ball.getY()};
+    ballVelocity = ball.getVelocity();
     //.clear() to delete previous blocks data
-    blocks.clear();                       
-    for (const Brick& b : bricks)
+    blocks.clear();
+    for (const Brick &b : bricks)
         blocks.push_back({b.getPosition().x, b.getPosition().y, b.getHP()});
+    playerLives = player.getLives();
+    playerPoints = player.getScore();
 }
 
-bool GameState::saveToFile(const std::string& filename)
+bool GameState::saveToFile(const std::string &filename)
 {
     std::ofstream file(filename);
-    if (!file.is_open()) return false;   
+    if (!file.is_open())
+        return false;
 
     file << "PADDLE " << paddlePosition.x << " " << paddlePosition.y << "\n";
-    
+
     file << "BALL " << ballPosition.x << " " << ballPosition.y << " "
          << ballVelocity.x << " " << ballVelocity.y << "\n";
-    
+    file << "PLAYERHP" <<" "<< playerLives << "\n";
+    file << "SCORE" <<" "<< playerPoints << "\n";
     file << "BLOCKS_COUNT " << blocks.size() << "\n";
-    
-    for (const auto& block : blocks)
+
+    for (const auto &block : blocks)
     {
         file << block.x << " " << block.y << " " << block.hp << "\n";
     }
@@ -32,42 +36,56 @@ bool GameState::saveToFile(const std::string& filename)
     file.close();
     return file.good();
 }
-bool GameState::loadFromFile(const std::string& filename)
+bool GameState::loadFromFile(const std::string &filename)
 {
     std::ifstream file(filename);
-    if (!file.is_open()) return false;            // no save file
+    if (!file.is_open())
+        return false; // no save file
 
     std::string label;
     sf::Vector2f paddle, ballPos, ballVel;
+    int HP, points;
     std::size_t count = 0;
 
-    if (!(file >> label >> paddle.x >> paddle.y) || label != "PADDLE") return false;
-    if (!(file >> label >> ballPos.x >> ballPos.y >> ballVel.x >> ballVel.y) || label != "BALL") return false;
-    if (!(file >> label >> count) || label != "BLOCKS_COUNT") return false;
+    if (!(file >> label >> paddle.x >> paddle.y) || label != "PADDLE")
+        return false;
+    if (!(file >> label >> ballPos.x >> ballPos.y >> ballVel.x >> ballVel.y) || label != "BALL")
+        return false;
+    if (!(file >> label >> HP) || label != "PLAYERHP")
+        return false;
+    if (!(file >> label >> points) || label != "SCORE")
+        return false;
+    if (!(file >> label >> count) || label != "BLOCKS_COUNT")
+        return false;
 
     std::vector<BlockData> loaded;
     for (std::size_t i = 0; i < count; ++i)
     {
         BlockData b;
-        if (!(file >> b.x >> b.y >> b.hp)) return false;
+        if (!(file >> b.x >> b.y >> b.hp))
+            return false;
         loaded.push_back(b);
     }
 
     // everything parsed correctly, so only now overwrite the fields
     paddlePosition = paddle;
-    ballPosition   = ballPos;
-    ballVelocity   = ballVel;
-    blocks         = loaded;
+    ballPosition = ballPos;
+    ballVelocity = ballVel;
+    playerLives = HP;
+    playerPoints = points;
+    blocks = loaded;
+
     file.close();
     return true;
 }
 
-void GameState::apply(Paddle& paddle, Ball& ball, std::vector<Brick>& bricks, sf::Vector2f brickSize) const
+void GameState::apply(Paddle &paddle, Ball &ball, std::vector<Brick> &bricks, sf::Vector2f brickSize, Player &player) const
 {
     paddle.setPosition(paddlePosition);
     ball.reset(ballPosition, ballVelocity);
-
-    bricks.clear();                               
-    for (const auto& b : blocks)
+    player.setLifes(playerLives);
+    player.setScore(playerPoints);
+    bricks.clear();
+    for (const auto &b : blocks)
         bricks.emplace_back(sf::Vector2f(b.x, b.y), brickSize, b.hp, 10 * b.hp);
 }

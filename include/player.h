@@ -14,7 +14,9 @@ class Player{
     void raiseScore(int Ds);
     void loseLife();
     bool GameOver() const;
-    void resetLifes();
+
+    void setLifes(int hp);
+    void setScore(int score);
     
     int getLives() const{return m_lives;}
     int getScore() const{return m_score;}

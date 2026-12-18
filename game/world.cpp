@@ -9,7 +9,7 @@ m_ball(ball),
 m_paddle(paddle),
 m_window(window),
 m_phase(phase),
-m_palyer(player)
+m_player(player)
 {
     if (m_phase == Phase::Serving) beginLevel();
 };
@@ -45,11 +45,13 @@ void World::beginLevel(){
 //starts a level
 void World::startLevel(){
     if (m_phase != Phase::Cleared)return;
+    m_ball.setVelocity(m_ball.getVelocity());
     beginLevel();
 }
 void World::restart(){
     if(m_phase != Phase::GameOver)return;
-    m_palyer.resetLifes();
+    m_player.setLifes(3);
+    //m_player.setScore(0);
     beginLevel();
 }
 //interaction of ball and walls
@@ -61,10 +63,10 @@ void World::handleWalls()
     {
         std::cout << "miss! koniec gry\n";
         
-        if(m_palyer.getLives()<=0)
+        if(m_player.getLives()<=0)
         m_phase = Phase::GameOver;
         else{
-        m_palyer.loseLife();
+        m_player.loseLife();
         m_phase = Phase::Serving;
         }
 
@@ -103,7 +105,7 @@ void World::handleBrickHit()
         }
         block.BallHitBrick();
         if(block.isDestroyed()){
-            m_palyer.raiseScore(block.getPoints());
+            m_player.raiseScore(block.getPoints());
             m_ball.setVelocity(m_ball.getVelocity() + sf::Vector2f(5.f,5.f));
         }
         break;
@@ -187,13 +189,13 @@ void World::tick(float dt)
 GameState World::snapshot() const
 {
     GameState state;
-    state.capture(m_paddle, m_ball, m_bricks);
+    state.capture(m_paddle, m_ball, m_bricks, m_player);
     return state;
 }
 bool World::savetofile() const
 {
     GameState state;
-    state.capture(m_paddle, m_ball, m_bricks);
+    state.capture(m_paddle, m_ball, m_bricks, m_player);
     
     return state.saveToFile("zapis.txt");
 }
@@ -202,7 +204,7 @@ bool World::loadFromFile(const std::string& filename)
     GameState state;
     if (!state.loadFromFile(filename)) return false;
 
-    state.apply(m_paddle, m_ball, m_bricks, brickSize());
+    state.apply(m_paddle, m_ball, m_bricks, brickSize(), m_player);
 
     // saved while the ball sat on the paddle (velocity 0) -> serve again, otherwise play
     const sf::Vector2f v = state.getBallVelocity();

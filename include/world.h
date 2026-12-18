@@ -17,7 +17,7 @@ class World{
     Window m_window;
     std::vector<Brick>m_bricks;
     Phase m_phase;
-    Player m_palyer;
+    Player m_player;
 
 
     void beginLevel();
@@ -42,7 +42,7 @@ class World{
     
     const Ball& ball() const{return m_ball;}
     const Paddle& paddle() const{return m_paddle;}
-    const Player& player() const{return m_palyer;}
+    const Player& player() const{return m_player;}
     const std::vector<Brick>& bricks() const {return m_bricks;}
     Phase state() const {return m_phase;}
 

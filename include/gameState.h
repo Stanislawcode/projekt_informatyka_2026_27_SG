@@ -3,6 +3,7 @@
 #include "paddle.h"
 #include "ball.h"
 #include "brick.h"
+#include "player.h"
 
 struct BlockData {
     float x, y;
@@ -15,17 +16,21 @@ private:
     sf::Vector2f ballPosition;
     sf::Vector2f ballVelocity;
     std::vector<BlockData> blocks;
+    int playerLives;
+    int playerPoints;
 
 public:
-    void capture(const Paddle& paddle, const Ball& ball, const std::vector<Brick>& bricks);
+    void capture(const Paddle& paddle, const Ball& ball, const std::vector<Brick>& bricks, const Player& player);
 
     bool saveToFile(const std::string& filename);
     bool loadFromFile(const std::string& filename);
-    void apply(Paddle& paddle, Ball& ball, std::vector<Brick>& bricks, sf::Vector2f brickSize) const;
+    void apply(Paddle& paddle, Ball& ball, std::vector<Brick>& bricks, sf::Vector2f brickSize, Player& player) const;
     
     sf::Vector2f getPaddlePosition() const { return paddlePosition; }
     sf::Vector2f getBallPosition()   const { return ballPosition; }
     sf::Vector2f getBallVelocity()   const { return ballVelocity; }
+    int getPlyerLives() const { return playerLives;}
+    int getPlayerPoints() const { return playerPoints;}
     const std::vector<BlockData>& getBlocks() const { return blocks; }
 };
 #endif
