@@ -2,10 +2,7 @@
 #include <stdexcept>
 #include <SFML/Graphics.hpp>
 Player::Player(int lives, int score, int level) :
-
-                                                  m_lives(lives),
-                                                  m_score(score),
-                                                  m_level(level)
+m_lives(lives), m_score(score), m_level(level)
 {
     if (m_lives <= 0)
         throw std::invalid_argument("Cannot create player with <=0 lives");
@@ -14,30 +11,33 @@ Player::Player(int lives, int score, int level) :
     if (m_level < 0)
         throw std::invalid_argument("Cannot create player on negative level");
 }
-
+// returns true when lives are below or equal to 0 
 bool Player::GameOver() const
 { 
     return m_lives <= 0; 
 }
-
+// raises player score by Delta_score 
 void Player::raiseScore(int Ds) 
 { 
     m_score += Ds; 
 }
-
+// sets player lives to a given amount (used for loading from save file and to reset player after loosing)
 void Player::setLifes(int hp)
 {
     m_lives = hp;
 }
+// sets player score to a given amount (used for loading from save file and to reset player after loosing)
 void Player::setScore(int score)
 {
     m_score = score;
 }
+// lowers player lives by one
 void Player::loseLife()
 {
     if (m_lives > 0)
         m_lives -= 1;
 }
+//allows us to draw lives on the screen in a form of three red dots, player acually has 4 lives and these 3 dots represent additional ones
 void Player::drawLives(sf::RenderTarget &target) const
 {
     float rad = 6.0f;
@@ -52,6 +52,7 @@ void Player::drawLives(sf::RenderTarget &target) const
         target.draw(life);
     }
 }
+//alows us to draw players score on the screen
 void Player::drawPoints(sf::RenderTarget &target, const sf::Font &font) const
 {
 

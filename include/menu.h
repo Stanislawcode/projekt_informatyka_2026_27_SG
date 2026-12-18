@@ -3,21 +3,26 @@
 #include <SFML/Graphics.hpp>
 #include <vector>
 
-class Menu{
-    private:
-    sf::Font m_font;                 
+// class handling menu operations
+
+class Menu
+{
+private:
+    sf::Font m_font;
     std::vector<sf::Text> m_items;
     std::size_t m_selected = 0;
     void refreshColors();
 
-    public:
+public:
     Menu(float width, float height);
-    Menu(const Menu&) = delete;      
-    Menu& operator=(const Menu&) = delete;
+    Menu(const Menu &) = delete;
+    Menu &operator=(const Menu &) = delete;
 
     void moveUp();
     void moveDown();
+
     int getSelectedItem() const { return static_cast<int>(m_selected); }
-    void draw(sf::RenderTarget& target) const;
+
+    void draw(sf::RenderTarget &target) const;
 };
 #endif

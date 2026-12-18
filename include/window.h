@@ -2,16 +2,16 @@
 #define WINDOW_H
 #include <SFML/Graphics.hpp>
 
-class Window{
-    private:
+// window class exists solely to set size to game window
+class Window
+{
+private:
     sf::Vector2f m_size;
 
-    public:
+public:
     Window(sf::Vector2f size);
 
     sf::Vector2f getSize() const;
 };
-
-
 
 #endif

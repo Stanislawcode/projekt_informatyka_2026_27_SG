@@ -1,6 +1,8 @@
 #include "game.h"
 #include <algorithm>
 
+//Thos namespace holds parameters used to set a new game world
+
 namespace{
     World createNewWorld(){
         const sf::Vector2f WORLD_SIZE {WINDOW_WIDTH, WINDOW_HEIGHT};

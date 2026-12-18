@@ -1,6 +1,9 @@
 #include "gamestate.h"
 #include <iostream>
 #include <fstream>
+
+// GameStates purpose is to handle capturing current state of the game, saving it and loading
+
 void GameState::capture(const Paddle &paddle, const Ball &ball, const std::vector<Brick> &bricks, const Player &player)
 {
     paddlePosition = {paddle.getX(), paddle.getY()};
@@ -14,6 +17,13 @@ void GameState::capture(const Paddle &paddle, const Ball &ball, const std::vecto
     playerPoints = player.getScore();
 }
 
+// saves stored data to a file in a format:
+//  PADDLE X Y
+//  BALL X Y Vx Vy
+//  PLAYERHP hit_points
+//  SCORE player_score
+//  BRICKCOUNT number_of_bricks_left
+//  BRICK_DATA_FOR_EACH_BRICK_IN_FORMAT_IN_BlockData_STRUCT
 bool GameState::saveToFile(const std::string &filename)
 {
     std::ofstream file(filename);
@@ -24,18 +34,19 @@ bool GameState::saveToFile(const std::string &filename)
 
     file << "BALL " << ballPosition.x << " " << ballPosition.y << " "
          << ballVelocity.x << " " << ballVelocity.y << "\n";
-    file << "PLAYERHP" <<" "<< playerLives << "\n";
-    file << "SCORE" <<" "<< playerPoints << "\n";
+    file << "PLAYERHP" << " " << playerLives << "\n";
+    file << "SCORE" << " " << playerPoints << "\n";
     file << "BLOCKS_COUNT " << blocks.size() << "\n";
 
     for (const auto &block : blocks)
     {
-        file << block.x << " " << block.y << " " << block.hp <<" "<<block.points<< "\n";
+        file << block.x << " " << block.y << " " << block.hp << " " << block.points << "\n";
     }
 
     file.close();
     return file.good();
 }
+// loads data from save file, but before that checks it data is there, if it isn't doesn't load anything
 bool GameState::loadFromFile(const std::string &filename)
 {
     std::ifstream file(filename);
@@ -79,6 +90,7 @@ bool GameState::loadFromFile(const std::string &filename)
     return true;
 }
 
+// applies stored data to its corresponding components of the game
 void GameState::apply(Paddle &paddle, Ball &ball, std::vector<Brick> &bricks, sf::Vector2f brickSize, Player &player) const
 {
     paddle.setPosition(paddlePosition);
