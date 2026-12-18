@@ -2,6 +2,7 @@
 #define GAME_H
 #include <SFML/Graphics.hpp>
 #include "world.h"
+#include <stdexcept>
 namespace{
     constexpr unsigned WINDOW_WIDTH = 800;
     constexpr unsigned WINDOW_HEIGHT = 600;
@@ -12,7 +13,8 @@ class Game{
 
     private:
     World m_world;
-
+    sf::Font m_font;
+    
     public:
     Game();
     void update(sf::Time dt);

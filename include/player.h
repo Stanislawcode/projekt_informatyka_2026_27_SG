@@ -21,7 +21,7 @@ class Player{
     int getLevel() const{return m_level;}
 
     void drawLives(sf::RenderTarget &target)const;
-   // void drawPoints(sf::RenderTarget &target, sf::Vector2u window)const;
+   void drawPoints(sf::RenderTarget &target, const sf::Font& font)const;
 };
 
 

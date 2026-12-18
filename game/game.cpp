@@ -17,8 +17,11 @@ namespace{
     }
 }
 Game::Game():
-m_world(createNewWorld())
-{}
+m_world(createNewWorld()), m_font()
+{
+    if(!m_font.openFromFile("assets/arial.ttf"))
+    throw std::runtime_error("Cannot load font\n");
+}
 
 void Game::update(sf::Time dt){
     m_world.tick(dt.asSeconds());
@@ -30,4 +33,6 @@ void Game::render(sf::RenderTarget& target) const{
     m_world.ball().draw(target);
     m_world.paddle().draw(target);
     m_world.player().drawLives(target);
+    m_world.player().drawPoints(target, m_font);
+
 }

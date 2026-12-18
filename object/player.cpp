@@ -36,7 +36,14 @@ void Player::drawLives(sf::RenderTarget &target)const{
         target.draw(life);
     }
 }
-//void Player::drawPoints(sf::RenderTarget &target, sf::Vector2u window)const{
-//    const float rightedge = window.x - 10.f;
-    //sf::Text text();
-//}
+void Player::drawPoints(sf::RenderTarget& target, const sf::Font& font)const{
+   
+    sf::Text text(font, "Score: "+std::to_string(m_score), 18);
+    text.setFillColor(sf::Color::White);
+
+    sf::FloatRect bounds = text.getLocalBounds();
+    text.setOrigin({bounds.position.x + bounds.size.x, 0.f});
+
+    text.setPosition({static_cast<float>(target.getSize().x)-10.f, 2.f});
+    target.draw(text);
+}
