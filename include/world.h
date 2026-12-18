@@ -19,6 +19,8 @@ class World{
     Phase m_phase;
     Player m_player;
 
+    static constexpr float BASE_BALL_SPEED = 100.f;
+    float m_ball_speed = BASE_BALL_SPEED;
 
     void beginLevel();
     void startLevel();

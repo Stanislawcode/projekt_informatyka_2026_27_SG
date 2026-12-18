@@ -9,7 +9,7 @@ void GameState::capture(const Paddle &paddle, const Ball &ball, const std::vecto
     //.clear() to delete previous blocks data
     blocks.clear();
     for (const Brick &b : bricks)
-        blocks.push_back({b.getPosition().x, b.getPosition().y, b.getHP()});
+        blocks.push_back({b.getPosition().x, b.getPosition().y, b.getHP(), b.getPoints()});
     playerLives = player.getLives();
     playerPoints = player.getScore();
 }
@@ -30,7 +30,7 @@ bool GameState::saveToFile(const std::string &filename)
 
     for (const auto &block : blocks)
     {
-        file << block.x << " " << block.y << " " << block.hp << "\n";
+        file << block.x << " " << block.y << " " << block.hp <<" "<<block.points<< "\n";
     }
 
     file.close();
@@ -62,7 +62,7 @@ bool GameState::loadFromFile(const std::string &filename)
     for (std::size_t i = 0; i < count; ++i)
     {
         BlockData b;
-        if (!(file >> b.x >> b.y >> b.hp))
+        if (!(file >> b.x >> b.y >> b.hp >> b.points))
             return false;
         loaded.push_back(b);
     }
@@ -87,5 +87,5 @@ void GameState::apply(Paddle &paddle, Ball &ball, std::vector<Brick> &bricks, sf
     player.setScore(playerPoints);
     bricks.clear();
     for (const auto &b : blocks)
-        bricks.emplace_back(sf::Vector2f(b.x, b.y), brickSize, b.hp, 10 * b.hp);
+        bricks.emplace_back(sf::Vector2f(b.x, b.y), brickSize, b.hp, b.points);
 }

@@ -13,6 +13,7 @@ m_player(player)
 {
     if (m_phase == Phase::Serving) beginLevel();
 };
+//calculates the size of the bricks according to given parameters
 sf::Vector2f World::brickSize() const
 {
     const int COLS = 6;
@@ -50,15 +51,20 @@ void World::startLevel(){
 }
 void World::restart(){
     if(m_phase != Phase::GameOver)return;
+    m_ball_speed = BASE_BALL_SPEED;
     m_player.setLifes(3);
-    //m_player.setScore(0);
+    m_player.setScore(0);
     beginLevel();
 }
 //interaction of ball and walls
 void World::handleWalls()
 {
     m_ball.WallCollision(m_window.getSize());
+    if (m_ball.getX()+m_ball.getRadius() >= m_window.getSize().x) m_ball.setX(m_window.getSize().x-m_ball.getRadius());
+    if (m_ball.getX()-m_ball.getRadius() <= 0) m_ball.setX(0.f + m_ball.getRadius());
+    if (m_ball.getY()-m_ball.getRadius() <= 0) m_ball.setY(0.f + m_ball.getRadius());
 
+    
     if (m_ball.getY() + m_ball.getRadius() >= m_window.getSize().y)
     {
         std::cout << "miss! koniec gry\n";
@@ -69,8 +75,6 @@ void World::handleWalls()
         m_player.loseLife();
         m_phase = Phase::Serving;
         }
-
-        // koniec gry funkcja jak zrobie (niedługo)
     }
 }
 //monstrous function used to handle interactions between ball and bricks, sets direction, new speed after destroying a brick, and gives points
@@ -104,10 +108,15 @@ void World::handleBrickHit()
                 m_ball.goDown();
         }
         block.BallHitBrick();
+
+        //when a block is destroyed raise player score and make the ball a little faster
         if(block.isDestroyed()){
             m_player.raiseScore(block.getPoints());
-            m_ball.setVelocity(m_ball.getVelocity() + sf::Vector2f(5.f,5.f));
-        }
+            m_ball_speed += 2.f;
+            sf::Vector2f v = m_ball.getVelocity();
+            m_ball.setVelocity({v.x<0? -m_ball_speed : m_ball_speed,   //a fancy, short way of doing if else statments
+                                v.y<0? -m_ball_speed : m_ball_speed});
+        } 
         break;
     }
 }
@@ -118,7 +127,7 @@ void World::removeDestroyedBricks(){
                        [](const Brick& block){ return block.isDestroyed(); }),
         m_bricks.end());
 }
-//name self explanatory 
+//sets ball on paddle, and glues it position to paddle center
 void World::setBallOnPaddle()
 {
     sf::Vector2f ballspawn(m_paddle.getX() + m_paddle.getWidth() / 2, (m_paddle.getY() - m_paddle.getHeight() / 2) - m_ball.getRadius());
@@ -159,8 +168,7 @@ void World::launchBall()
     if (m_phase != Phase::Serving)return;
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space))
     {
-        sf::Vector2f ballspeed(100, -100);
-        m_ball.setVelocity(ballspeed);
+        m_ball.setVelocity({m_ball_speed, -m_ball_speed});
         m_phase = Phase::Playing;
     }
 }
@@ -192,6 +200,7 @@ GameState World::snapshot() const
     state.capture(m_paddle, m_ball, m_bricks, m_player);
     return state;
 }
+//used to save current game state to a file
 bool World::savetofile() const
 {
     GameState state;
@@ -199,6 +208,7 @@ bool World::savetofile() const
     
     return state.saveToFile("zapis.txt");
 }
+//used to load game state from a file
 bool World::loadFromFile(const std::string& filename)
 {
     GameState state;
@@ -206,7 +216,6 @@ bool World::loadFromFile(const std::string& filename)
 
     state.apply(m_paddle, m_ball, m_bricks, brickSize(), m_player);
 
-    // saved while the ball sat on the paddle (velocity 0) -> serve again, otherwise play
     const sf::Vector2f v = state.getBallVelocity();
     m_phase = (v.x == 0.f && v.y == 0.f) ? Phase::Serving : Phase::Playing;
     return true;
