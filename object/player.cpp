@@ -37,7 +37,7 @@ void Player::loseLife()
     if (m_lives > 0)
         m_lives -= 1;
 }
-//allows us to draw lives on the screen in a form of three red dots, player acually has 4 lives and these 3 dots represent additional ones
+//allows us to draw lives on the screen in a form of three red dots
 void Player::drawLives(sf::RenderTarget &target) const
 {
     float rad = 6.0f;

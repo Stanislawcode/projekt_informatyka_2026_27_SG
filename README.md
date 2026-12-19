@@ -58,16 +58,16 @@ Run it from inside the `build` folder. The game looks for `assets/arial.ttf`
 - **Menu** with: New game, Load game, Exit
 - **Ball on the paddle:** the ball sits on the paddle until you press Space
 - **Bricks:** 6 columns x 8 rows. The colour shows how many hits a brick needs:
-  blue = 3, yellow = 2, red = 1
+  blue = 3, yellow = 2, red = 1.
 - **Points:** every destroyed brick gives 10 points per hit point it had.
   The score is shown in the top right corner
-- **Lives:** shown as red dots in the top left corner. You lose one when the ball falls down. Player gets 4 lives, 3 are shown as dots
-- **The ball speeds up** every time a brick is destroyed
+- **Lives:** shown as red dots in the top left corner. You lose one when the ball falls down.
+- **The ball speeds up** every time a brick is destroyed.
 - **Next level:** when all bricks are gone a new board appears.
-  The score and the ball speed carry over to the next level
+  The score and the ball speed carry over to the next level.
 - **Game over:** when you run out of lives the game starts again with a fresh score
-  and the starting ball speed
-- **One save file:** press P while playing to save, choose "Load game" in the menu to continue
+  and the starting ball speed.
+- **One save file:** press P while playing to save, choose "Load game" in the menu to continue.
 
 ### Save file
 

@@ -69,10 +69,10 @@ void World::handleWalls()
     {
         std::cout << "miss! koniec gry\n";
         
+        m_player.loseLife();
         if(m_player.getLives()<=0)
         m_phase = Phase::GameOver;
         else{
-        m_player.loseLife();
         m_phase = Phase::Serving;
         }
     }
