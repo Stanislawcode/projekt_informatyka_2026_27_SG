@@ -26,7 +26,7 @@ void World::beginLevel(){
     const int COLS = 6, ROWS = 8;
     const float BH = brickSize().y;
     const float BW = brickSize().x;
-
+    m_bricks.clear();
     for (int y = 0; y < ROWS; y++)
     {
         int hp = 1;

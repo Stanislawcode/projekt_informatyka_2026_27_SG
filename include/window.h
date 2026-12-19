@@ -2,7 +2,7 @@
 #define WINDOW_H
 #include <SFML/Graphics.hpp>
 
-// window class exists solely to set size to game window
+// window class exists solely to set and get size of game window
 class Window
 {
 private:

@@ -1,58 +1,87 @@
-cmake_minimum_required(VERSION 3.21)
-project(arkanoid LANGUAGES CXX)
+cmake_minimum_required(VERSION 3.20)
+project(Arkanoid LANGUAGES CXX)
 
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 
-find_package(SFML 3 COMPONENTS Graphics Window System QUIET)
-
-if(NOT SFML_FOUND)
-    message(STATUS "Installed SFML 3 not found, downloading SFML 3.1.0...")
-    include(FetchContent)
-    set(BUILD_SHARED_LIBS OFF)           
-    set(SFML_BUILD_AUDIO   OFF)          
-    set(SFML_BUILD_NETWORK OFF)
-    FetchContent_Declare(SFML
-        GIT_REPOSITORY https://github.com/SFML/SFML.git
-        GIT_TAG        3.1.0
-        GIT_SHALLOW    ON
-        SYSTEM)
-    FetchContent_MakeAvailable(SFML)
-endif()
+include(FetchContent)
+set(FETCHCONTENT_QUIET OFF)
 
 
-add_executable(arkanoid
-    game/main.cpp
+
+# SFML - GRAPHICS
+FetchContent_Declare(
+    SFML
+    GIT_REPOSITORY https://github.com/SFML/SFML.git
+    GIT_TAG        3.1.0
+)
+set(BUILD_SHARED_LIBS OFF)      # link SFML statically, so no .dll files are needed next to the .exe
+set(SFML_BUILD_AUDIO OFF)
+set(SFML_BUILD_NETWORK OFF)
+
+FetchContent_MakeAvailable(SFML)
+
+
+
+# CATCH2 - TESTING
+FetchContent_Declare(
+    Catch2
+    GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+    GIT_TAG        v3.16.0
+)
+FetchContent_MakeAvailable(Catch2)
+
+
+
+# ACTUAL THINGS TO COMPILE
+# everything except main.cpp lives in a library,
+# so the game and the tests use the same code
+set(GAME_CORE_SOURCES
     game/game.cpp
-    game/world.cpp
     game/menu.cpp
-    object/gamestate.cpp
-    object/player.cpp
-    object/window.cpp
+    game/world.cpp
     object/ball.cpp
+    object/brick.cpp
     object/paddle.cpp
-    object/brick.cpp)
+    object/window.cpp
+    object/player.cpp
+    object/gamestate.cpp
+)
 
-target_include_directories(arkanoid PRIVATE include)
+add_library(GameCore ${GAME_CORE_SOURCES})
+target_include_directories(GameCore PUBLIC include)
+target_link_libraries(GameCore PUBLIC SFML::Graphics)
+
+add_executable(Arkanoid
+    game/main.cpp
+    )
+target_link_libraries(Arkanoid PUBLIC GameCore SFML::Graphics)
 
 
+# UNIT TESTS
+enable_testing()
+list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)
+include(Catch)
 
-target_link_libraries(arkanoid PRIVATE
-    SFML::Graphics SFML::Window SFML::System)
+add_executable(tests
+    tests/test_ball.cpp
+    tests/test_brick.cpp
+    tests/test_paddle.cpp
+    tests/test_player.cpp
+    tests/test_window.cpp
+    tests/test_gamestate.cpp
+    tests/test_world.cpp
+    )
 
-add_custom_command(TARGET arkanoid POST_BUILD
+target_link_libraries(tests PUBLIC Catch2::Catch2WithMain GameCore)
+
+catch_discover_tests(tests ADD_TAGS_AS_LABELS WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
+
+# copying ./assets folder to Arkanoid executable directory to avoid filepath errs
+add_custom_command(TARGET Arkanoid POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
-            ${CMAKE_SOURCE_DIR}/assets $<TARGET_FILE_DIR:arkanoid>/assets)
-            
-if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-    target_compile_options(arkanoid PRIVATE -Wall -Wextra)
-endif()
-
-
-add_custom_command(TARGET arkanoid POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            $<TARGET_RUNTIME_DLLS:arkanoid> $<TARGET_FILE_DIR:arkanoid>
-    COMMAND_EXPAND_LISTS)
+            ${CMAKE_SOURCE_DIR}/assets
+            $<TARGET_FILE_DIR:Arkanoid>/assets)
